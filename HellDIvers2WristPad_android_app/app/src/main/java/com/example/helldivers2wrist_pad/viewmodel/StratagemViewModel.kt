@@ -1,0 +1,338 @@
+package com.example.helldivers2wrist_pad.viewmodel
+
+import android.content.Context
+import android.os.VibrationEffect
+import android.os.Vibrator
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.helldivers2wrist_pad.model.Direction
+import com.example.helldivers2wrist_pad.model.Stratagem
+import com.example.helldivers2wrist_pad.network.Message
+import com.example.helldivers2wrist_pad.network.WebSocketManager
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
+import java.util.*
+import javax.inject.Inject
+
+@HiltViewModel
+class StratagemViewModel @Inject constructor(
+    private val webSocketManager: WebSocketManager,
+    private val vibrator: Vibrator,
+    @ApplicationContext private val context: Context
+) : ViewModel() {
+
+    private val json = Json { ignoreUnknownKeys = true }
+    
+    private val _allStratagems = MutableStateFlow<List<Stratagem>>(emptyList())
+    val allStratagems: StateFlow<List<Stratagem>> = _allStratagems.asStateFlow()
+
+    private val _selectedIds = MutableStateFlow<Set<String>>(setOf("reinforce", "sos_beacon", "resupply"))
+    val selectedIds: StateFlow<Set<String>> = _selectedIds.asStateFlow()
+
+    private val _inputBuffer = MutableStateFlow<List<Direction>>(emptyList())
+    val inputBuffer: StateFlow<List<Direction>> = _inputBuffer.asStateFlow()
+
+    private val _candidates = MutableStateFlow<List<Stratagem>>(emptyList())
+    val candidates: StateFlow<List<Stratagem>> = _candidates.asStateFlow()
+
+    private val _isSuccess = MutableStateFlow(false)
+    val isSuccess: StateFlow<Boolean> = _isSuccess.asStateFlow()
+
+    private val _isFailure = MutableStateFlow(false)
+    val isFailure: StateFlow<Boolean> = _isFailure.asStateFlow()
+
+    private val _cooldowns = MutableStateFlow<Map<String, Long>>(emptyMap())
+    val cooldowns: StateFlow<Map<String, Long>> = _cooldowns.asStateFlow()
+
+    private val _remainingUses = MutableStateFlow<Map<String, Int>>(emptyMap())
+    val remainingUses: StateFlow<Map<String, Int>> = _remainingUses.asStateFlow()
+
+    private val _isRearming = MutableStateFlow(false)
+    val isRearming: StateFlow<Boolean> = _isRearming.asStateFlow()
+
+    init {
+        loadStratagems()
+    }
+
+    private fun loadStratagems() {
+        try {
+            val jsonFiles = listOf(
+                "stratagems_support.json",
+                "stratagems_orbital.json",
+                "stratagems_eagle.json",
+                "stratagems_backpacks.json",
+                "stratagems_sentries.json",
+                "stratagems_vehicles.json",
+                "stratagems_emplacements.json",
+                "stratagems_mission.json"
+            )
+
+            val combinedList = mutableListOf<Stratagem>()
+
+            jsonFiles.forEach { fileName ->
+                try {
+                    val jsonString = context.assets.open(fileName).bufferedReader().use { it.readText() }
+                    val list = json.decodeFromString<List<Stratagem>>(jsonString).map { strat ->
+                        val id = strat.id ?: strat.name.lowercase().replace(" ", "_").replace("-", "_")
+                        
+                        // Root asset folder for icons is 'i'
+                        val finalIconPath = strat.iconPath?.let { path ->
+                            "file:///android_asset/i/$path"
+                        } ?: run {
+                            "file:///android_asset/i/Support_Weapons/Machine_Gun_Stratagem_Icon.svg"
+                        }
+                        
+                        strat.copy(id = id, iconPath = finalIconPath)
+                    }
+                    combinedList.addAll(list)
+                } catch (e: Exception) {
+                    android.util.Log.e("StratagemViewModel", "Error loading $fileName: ${e.message}")
+                }
+            }
+
+            _allStratagems.value = combinedList
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun toggleSelection(id: String) {
+        val current = _selectedIds.value
+        val stratagem = _allStratagems.value.find { it.id == id } ?: return
+        
+        if (current.contains(id)) {
+            if (current.size > 1) {
+                var nextSelection = current - id
+                
+                // If we removed the last Eagle, also remove Rearm
+                val remainingStrats = _allStratagems.value.filter { nextSelection.contains(it.id) }
+                if (remainingStrats.none { it.category == "Eagle Strikes" && it.name != "Eagle Rearm" }) {
+                    val rearm = _allStratagems.value.find { it.name == "Eagle Rearm" }
+                    rearm?.id?.let { nextSelection = nextSelection - it }
+                }
+                
+                _selectedIds.value = nextSelection
+            }
+        } else {
+            if (current.size < 20) {
+                var nextSelection = current + id
+                
+                // If we added an Eagle, also auto-add Rearm
+                if (stratagem.category == "Eagle Strikes" && stratagem.name != "Eagle Rearm") {
+                    val rearm = _allStratagems.value.find { it.name == "Eagle Rearm" }
+                    rearm?.id?.let { nextSelection = nextSelection + it }
+                }
+                
+                _selectedIds.value = nextSelection
+            }
+        }
+    }
+
+    fun startSession() {
+        val selected = _allStratagems.value.filter { strat -> 
+            strat.id?.let { _selectedIds.value.contains(it) } ?: false 
+        }
+
+        // Initialize uses for Eagle stratagems
+        val initialUses = mutableMapOf<String, Int>()
+        selected.forEach { strat ->
+            if (strat.category == "Eagle Strikes" && strat.name != "Eagle Rearm") {
+                val uses = strat.uses?.toIntOrNull() ?: 0
+                strat.id?.let { initialUses[it] = uses }
+            }
+        }
+
+        _remainingUses.value = initialUses
+        _candidates.value = selected
+        _inputBuffer.value = emptyList()
+        _isRearming.value = false
+    }
+
+    fun onGesture(direction: Direction) {
+        if (_isSuccess.value || _isFailure.value) return
+        if (webSocketManager.connectionState.value !is WebSocketManager.ConnectionState.Connected) return
+
+        viewModelScope.launch {
+            val newBuffer = _inputBuffer.value + direction
+            _inputBuffer.value = newBuffer
+
+            webSocketManager.sendMessage(Message.Input(UUID.randomUUID().toString(), direction))
+
+            val activeLoadout = _allStratagems.value.filter { strat ->
+                strat.id?.let { _selectedIds.value.contains(it) } ?: false
+            }
+            val newCandidates = activeLoadout.filter { it.sequence.take(newBuffer.size) == newBuffer }
+            
+            _candidates.value = newCandidates
+
+            if (newCandidates.isEmpty()) {
+                handleFailure()
+            } else {
+                val match = newCandidates.find { it.sequence == newBuffer }
+                if (match != null) {
+                    handleSuccess()
+                }
+            }
+        }
+    }
+
+    private fun handleSuccess() {
+        viewModelScope.launch {
+            val match = _candidates.value.find { it.sequence == _inputBuffer.value }
+            _isSuccess.value = true
+            vibrateSuccess()
+            
+            if (match != null) {
+                if (match.name == "Eagle Rearm") {
+                    triggerRearm()
+                } else {
+                    handleStratagemUsage(match)
+                }
+            }
+            
+            delay(500)
+            resetModule()
+            _isSuccess.value = false
+        }
+    }
+
+    private fun handleStratagemUsage(stratagem: Stratagem) {
+        val id = stratagem.id ?: return
+        
+        if (stratagem.category == "Eagle Strikes") {
+            // Deduct use
+            val current = _remainingUses.value[id] ?: 0
+            val next = (current - 1).coerceAtLeast(0)
+            val newUses = _remainingUses.value + (id to next)
+            _remainingUses.value = newUses
+
+            // Apply universal 15s Eagle cooldown to ALL Eagle strikes
+            applyUniversalEagleCooldown()
+
+            // Check for automatic rearm
+            val totalRemaining = newUses.values.sum()
+            if (totalRemaining == 0) {
+                triggerRearm()
+            }
+        } else {
+            startCooldown(stratagem)
+        }
+    }
+
+    private fun applyUniversalEagleCooldown() {
+        val endTime = System.currentTimeMillis() + (15 * 1000)
+        val newCooldowns = _cooldowns.value.toMutableMap()
+        
+        _candidates.value.forEach { strat ->
+            if (strat.category == "Eagle Strikes" && strat.name != "Eagle Rearm") {
+                strat.id?.let { newCooldowns[it] = endTime }
+            }
+        }
+        _cooldowns.value = newCooldowns
+
+        viewModelScope.launch {
+            delay(15 * 1000)
+            // Remove the 15s cooldown for Eagle items, but don't overwrite if they are rearming
+            if (!_isRearming.value) {
+                val updated = _cooldowns.value.toMutableMap()
+                _candidates.value.forEach { strat ->
+                    if (strat.category == "Eagle Strikes" && strat.name != "Eagle Rearm") {
+                        strat.id?.let { if (updated[it] == endTime) updated.remove(it) }
+                    }
+                }
+                _cooldowns.value = updated
+            }
+        }
+    }
+
+    private fun triggerRearm() {
+        if (_isRearming.value) return
+        _isRearming.value = true
+
+        val rearmTimeSec = 120L
+        val endTime = System.currentTimeMillis() + (rearmTimeSec * 1000)
+        
+        // Lock all Eagle stratagems including the rearm command itself
+        val newCooldowns = _cooldowns.value.toMutableMap()
+        _candidates.value.forEach { strat ->
+            if (strat.category == "Eagle Strikes") {
+                strat.id?.let { newCooldowns[it] = endTime }
+            }
+        }
+        _cooldowns.value = newCooldowns
+
+        viewModelScope.launch {
+            delay(rearmTimeSec * 1000)
+            
+            // Refill all Eagle uses
+            val restoredUses = _remainingUses.value.toMutableMap()
+            _candidates.value.forEach { strat ->
+                if (strat.category == "Eagle Strikes" && strat.name != "Eagle Rearm") {
+                    val max = strat.uses?.toIntOrNull() ?: 0
+                    strat.id?.let { restoredUses[it] = max }
+                }
+            }
+            
+            _remainingUses.value = restoredUses
+            _isRearming.value = false
+            
+            // Clear rearm-specific cooldowns
+            val finalCooldowns = _cooldowns.value.toMutableMap()
+            _candidates.value.forEach { strat ->
+                if (strat.category == "Eagle Strikes") {
+                    strat.id?.let { if (finalCooldowns[it] == endTime) finalCooldowns.remove(it) }
+                }
+            }
+            _cooldowns.value = finalCooldowns
+        }
+    }
+
+    private fun startCooldown(stratagem: Stratagem) {
+        val cooldownStr = stratagem.cooldown ?: return
+        val id = stratagem.id ?: return
+        // Parse "480s" or "120s (Rearm)" or "70s"
+        val seconds = cooldownStr.filter { it.isDigit() }.toLongOrNull() ?: return
+        
+        if (seconds <= 0) return
+
+        viewModelScope.launch {
+            val endTime = System.currentTimeMillis() + (seconds * 1000)
+            _cooldowns.value = _cooldowns.value + (id to endTime)
+            
+            delay(seconds * 1000)
+            
+            _cooldowns.value = _cooldowns.value - id
+        }
+    }
+
+    private fun handleFailure() {
+        viewModelScope.launch {
+            _isFailure.value = true
+            vibrateFailure()
+            delay(500)
+            resetModule()
+            _isFailure.value = false
+        }
+    }
+
+    fun resetModule() {
+        _inputBuffer.value = emptyList()
+        val selected = _allStratagems.value.filter { strat ->
+            strat.id?.let { _selectedIds.value.contains(it) } ?: false
+        }
+        _candidates.value = selected
+    }
+
+    private fun vibrateSuccess() {
+        val pattern = longArrayOf(0, 50, 50, 50)
+        vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+    }
+
+    private fun vibrateFailure() {
+        vibrator.vibrate(VibrationEffect.createOneShot(250, VibrationEffect.DEFAULT_AMPLITUDE))
+    }
+}

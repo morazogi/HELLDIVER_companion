@@ -1,0 +1,90 @@
+[
+  {
+    "name": "HMG Emplacement",
+    "sequence": ["DOWN", "UP", "LEFT", "RIGHT", "RIGHT", "LEFT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "200 per round",
+    "armor_penetration": "AP 4 (Medium+)",
+    "icon_path": "Emplacements/HMG_Emplacement_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Shield Generator Relay",
+    "sequence": ["DOWN", "DOWN", "LEFT", "RIGHT", "LEFT", "RIGHT"],
+    "cooldown": "90s",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Emplacements/Shield_Generator_Relay_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Anti-Personnel Minefield",
+    "sequence": ["DOWN", "LEFT", "UP", "RIGHT"],
+    "cooldown": "120s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "150 per mine",
+    "armor_penetration": "AP 5 (Heavy)",
+    "icon_path": "Emplacements/Anti-Personnel_Minefield_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Incendiary Minefield",
+    "sequence": ["DOWN", "LEFT", "LEFT", "DOWN"],
+    "cooldown": "120s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "150 per mine + Fire DoT",
+    "armor_penetration": "Explosion: AP 3 (Medium)",
+    "icon_path": "Emplacements/Incendiary_Mines_Stratagem_Icon.svg"
+  },
+  {
+    "name": "MD-17 Anti-Tank Mines",
+    "sequence": ["DOWN", "LEFT", "UP", "UP"],
+    "cooldown": "120s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "2000 per mine",
+    "armor_penetration": "AP 5 (Heavy)",
+    "icon_path": "Emplacements/Anti-Tank_Mines_Stratagem_Icon.svg"
+  },
+  {
+    "name": "E/AT-12 Anti-Tank Emplacement",
+    "sequence": ["DOWN", "UP", "LEFT", "RIGHT", "RIGHT", "RIGHT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "650 projectile + 150 explosion per round",
+    "armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3 (Medium)",
+    "icon_path": "Emplacements/Anti-Tank_Emplacement_Stratagem_Icon.svg"
+  },
+  {
+    "name": "MD-8 Gas Mines",
+    "sequence": ["DOWN", "LEFT", "LEFT", "RIGHT"],
+    "cooldown": "120s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "50 explosion + Gas DoT",
+    "armor_penetration": "Explosion: AP 3 (Medium) / Gas DoT bypasses armor",
+    "icon_path": "Emplacements/Gas_Mines_Stratagem_Icon.svg"
+  },
+  {
+    "name": "E/GL-21 Grenadier Battlement",
+    "sequence": ["DOWN", "UP", "LEFT", "RIGHT", "UP", "LEFT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Emplacements",
+    "damage": "400 explosion per round",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Emplacements/Grenadier_Battlement_Stratagem_Icon.svg"
+  }
+]

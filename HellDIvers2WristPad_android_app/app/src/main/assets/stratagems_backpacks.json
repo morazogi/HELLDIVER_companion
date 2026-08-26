@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Jump Pack",
+    "sequence": ["DOWN", "UP", "UP", "DOWN", "UP"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Jump_Pack_Stratagem_Icon.svg"
+  },
+  {
+    "name": "LIFT-860 Hover Pack",
+    "sequence": ["DOWN", "UP", "UP", "DOWN", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Hover_Pack_Stratagem_Icon.svg"
+  },
+  {
+    "name": "LIFT-182 Warp Pack",
+    "sequence": ["DOWN", "UP", "UP", "DOWN", "LEFT", "RIGHT"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "Warp Arrival Explosion: 250",
+    "armor_penetration": "Explosion: AP 3 (Medium)",
+    "icon_path": "Backpacks/Warp_Pack_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Supply Pack",
+    "sequence": ["DOWN", "LEFT", "DOWN", "UP", "RIGHT", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Supply_Pack_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Guard Dog Rover",
+    "sequence": ["DOWN", "UP", "LEFT", "UP", "RIGHT", "RIGHT"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "300 damage/sec (Laser)",
+    "armor_penetration": "AP 2 (Light)",
+    "icon_path": "Backpacks/Rover_Stratagem_Icon.svg"
+  },
+  {
+    "name": "AX/FLAM-75 Guard Dog Hot Dog",
+    "sequence": ["DOWN", "UP", "LEFT", "UP", "RIGHT", "UP"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "Fire DoT",
+    "armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "icon_path": "Backpacks/Hot_Dog_Stratagem_Icon.svg"
+  },
+  {
+    "name": "AX/TX-13 Guard Dog Dog Breath",
+    "sequence": ["DOWN", "UP", "LEFT", "UP", "RIGHT", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "Gas DoT + Confusion Debuff",
+    "armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "icon_path": "Backpacks/Dog_Breath_Stratagem_Icon.svg"
+  },
+  {
+    "name": "AX/ARC-3 Guard Dog K-9",
+    "sequence": ["DOWN", "UP", "LEFT", "UP", "LEFT", "RIGHT"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "250 per arc",
+    "armor_penetration": "AP 7 (Massive)",
+    "icon_path": "Backpacks/K-9_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Guard Dog",
+    "sequence": ["DOWN", "UP", "LEFT", "UP", "RIGHT", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "60-80 per round (Liberator bullets)",
+    "armor_penetration": "AP 2 (Light)",
+    "icon_path": "Backpacks/Guard_Dog_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Ballistic Shield Backpack",
+    "sequence": ["DOWN", "LEFT", "DOWN", "DOWN", "UP", "LEFT"],
+    "cooldown": "300s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Ballistic_Shield_Backpack_Stratagem_Icon.svg"
+  },
+  {
+    "name": "SH-51 Directional Shield",
+    "sequence": ["DOWN", "UP", "LEFT", "RIGHT", "UP", "UP"],
+    "cooldown": "300s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Directional_Shield_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Shield Generator Pack",
+    "sequence": ["DOWN", "UP", "LEFT", "RIGHT", "LEFT", "RIGHT"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Backpacks",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Backpacks/Shield_Generator_Pack_Stratagem_Icon.svg"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Patriot Exosuit",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "UP", "LEFT", "DOWN", "DOWN"],
+    "cooldown": "600s",
+    "call_in_time": "3s",
+    "uses": "2",
+    "category": "Vehicles",
+    "damage": "Minigun: 80 per round / Rockets: 400 projectile + 150 explosion",
+    "armor_penetration": "Minigun: AP 3 / Rockets: AP 6 (Angle dependent) / Explosion: AP 3",
+    "icon_path": "Vehicles/Patriot_Exosuit_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Emancipator Exosuit",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "UP", "LEFT", "DOWN", "UP"],
+    "cooldown": "600s",
+    "call_in_time": "3s",
+    "uses": "2",
+    "category": "Vehicles",
+    "damage": "Autocannons: 260 projectile + 150 explosion per round",
+    "armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3",
+    "icon_path": "Vehicles/Emancipator_Exosuit_Stratagem_Icon.svg"
+  },
+  {
+    "name": "EXO-51 Lumberer Exosuit",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "UP", "LEFT", "UP", "UP"],
+    "cooldown": "600s",
+    "call_in_time": "3s",
+    "uses": "2",
+    "category": "Vehicles",
+    "damage": "Anti-Tank Cannon: 650 projectile + 150 explosion / Flamethrower: Fire DoT",
+    "armor_penetration": "Cannon Projectile: AP 6 (Heavy) / Explosion: AP 3 / Flame: AP 3",
+    "icon_path": "Vehicles/Lumberer_Exosuit_Stratagem_Icon.svg"
+  },
+  {
+    "name": "EXO-55 Breakthrough Exosuit",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "UP", "LEFT", "RIGHT", "RIGHT"],
+    "cooldown": "600s",
+    "call_in_time": "3s",
+    "uses": "2",
+    "category": "Vehicles",
+    "damage": "Flak Cannon: 350 per clusterlet / Shield Bash: 400",
+    "armor_penetration": "Flak: AP 3 (Medium) / Melee: AP 5 (Heavy)",
+    "icon_path": "Vehicles/Breakthrough_Exosuit_Stratagem_Icon.svg"
+  },
+  {
+    "name": "M-102 Fast Recon Vehicle",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "DOWN", "RIGHT", "DOWN", "UP"],
+    "cooldown": "480s",
+    "call_in_time": "10.5s",
+    "uses": "Unlimited",
+    "category": "Vehicles",
+    "damage": "165 per round (HMG) / Ramming damage",
+    "armor_penetration": "AP 4 (Medium+)",
+    "icon_path": "Vehicles/Fast_Recon_Vehicle_Stratagem_Icon.svg"
+  },
+  {
+    "name": "TD-220 Bastion (Bastion Tank)",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "DOWN", "LEFT", "DOWN", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "10.5s",
+    "uses": "Unlimited",
+    "category": "Vehicles",
+    "damage": "Main Cannon: 1000 projectile + 200 explosion / Coaxial MG: 80 per round",
+    "armor_penetration": "Cannon: AP 7 (Massive) / MG: AP 3 (Medium)",
+    "icon_path": "Vehicles/Bastion_MK_XVI_Stratagem_Icon.svg"
+  },
+  {
+    "name": "M-103 Supply FRV",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "DOWN", "RIGHT", "UP", "UP"],
+    "cooldown": "480s",
+    "call_in_time": "10.5s",
+    "uses": "Unlimited",
+    "category": "Vehicles",
+    "damage": "Ramming damage (Provides resupply to passengers)",
+    "armor_penetration": "N/A",
+    "icon_path": "Vehicles/Supply_FRV_Stratagem_Icon.svg"
+  },
+  {
+    "name": "M-104 Incinerator FRV",
+    "sequence": ["LEFT", "DOWN", "RIGHT", "DOWN", "RIGHT", "DOWN", "DOWN"],
+    "cooldown": "480s",
+    "call_in_time": "10.5s",
+    "uses": "Unlimited",
+    "category": "Vehicles",
+    "damage": "300 damage/sec (Fire DoT) / Ramming damage",
+    "armor_penetration": "AP 3 (Medium) / DoT ignores standard armor",
+    "icon_path": "Vehicles/Incinerator_FRV_Stratagem_Icon.svg"
+  }
+]

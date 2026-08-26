@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Orbital Gatling Barrage",
+    "sequence": ["RIGHT", "DOWN", "LEFT", "UP", "UP"],
+    "cooldown": "70s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "150-300 per round",
+    "armor_penetration": "AP 4 (Medium+)",
+    "icon_path": "Orbital_Strikes/Orbital_Gatling_Barrage_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Airburst Strike",
+    "sequence": ["RIGHT", "RIGHT", "RIGHT"],
+    "cooldown": "100s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "350 per shrapnel",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Orbital_Strikes/Orbital_Airburst_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital 120mm HE Barrage",
+    "sequence": ["RIGHT", "RIGHT", "DOWN", "LEFT", "RIGHT", "DOWN"],
+    "cooldown": "180s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "3500 projectile + 1200 explosion per shell",
+    "armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "icon_path": "Orbital_Strikes/Orbital_120mm_HE_Barrage_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital 380mm HE Barrage",
+    "sequence": ["RIGHT", "DOWN", "UP", "UP", "LEFT", "DOWN", "DOWN"],
+    "cooldown": "240s",
+    "call_in_time": "6s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "4000 projectile + 1500 explosion per shell",
+    "armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "icon_path": "Orbital_Strikes/Orbital_380mm_HE_Barrage_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Walking Barrage",
+    "sequence": ["RIGHT", "DOWN", "RIGHT", "DOWN", "RIGHT", "DOWN"],
+    "cooldown": "240s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "4000 projectile + 1500 explosion per shell",
+    "armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "icon_path": "Orbital_Strikes/Orbital_Walking_Barrage_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Laser",
+    "sequence": ["RIGHT", "DOWN", "UP", "RIGHT", "DOWN"],
+    "cooldown": "300s",
+    "call_in_time": "2s",
+    "uses": "3",
+    "category": "Orbital Strikes",
+    "damage": "30-50 per tick + Fire DoT",
+    "armor_penetration": "AP 6 (Heavy)",
+    "icon_path": "Orbital_Strikes/Orbital_Laser_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Railcannon Strike",
+    "sequence": ["RIGHT", "UP", "DOWN", "DOWN", "RIGHT"],
+    "cooldown": "210s",
+    "call_in_time": "1s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "10,000",
+    "armor_penetration": "AP 8+ (Ignores all armor)",
+    "icon_path": "Orbital_Strikes/Orbital_Railcannon_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Napalm Barrage",
+    "sequence": ["RIGHT", "RIGHT", "DOWN", "LEFT", "RIGHT", "UP"],
+    "cooldown": "240s",
+    "call_in_time": "7s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "250 explosion + Fire DoT",
+    "armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "icon_path": "Orbital_Strikes/Orbital_Napalm_Barrage_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Precision Strike",
+    "sequence": ["RIGHT", "RIGHT", "UP"],
+    "cooldown": "100s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "4000 projectile + 1500 explosion",
+    "armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "icon_path": "Orbital_Strikes/Orbital_Precision_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Gas Strike",
+    "sequence": ["RIGHT", "RIGHT", "DOWN", "RIGHT"],
+    "cooldown": "75s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "300 projectile + 50 damage/tick (Gas DoT)",
+    "armor_penetration": "Projectile: AP 3 / Gas DoT bypasses armor (effectively AP 6+)",
+    "icon_path": "Orbital_Strikes/Orbital_Gas_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital EMS Strike",
+    "sequence": ["RIGHT", "RIGHT", "LEFT", "DOWN"],
+    "cooldown": "75s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "N/A (Stun Only)",
+    "armor_penetration": "N/A",
+    "icon_path": "Orbital_Strikes/Orbital_EMS_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Orbital Smoke Strike",
+    "sequence": ["RIGHT", "RIGHT", "DOWN", "UP"],
+    "cooldown": "100s",
+    "call_in_time": "2s",
+    "uses": "Unlimited",
+    "category": "Orbital Strikes",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Orbital_Strikes/Orbital_Smoke_Strike_Stratagem_Icon.svg"
+  }
+]

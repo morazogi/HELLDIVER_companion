@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Machine Gun Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "RIGHT", "UP"],
+    "cooldown": "120s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "80 per round",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Sentries/Machine_Gun_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Gatling Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "LEFT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "80 per round",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Sentries/Gatling_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Mortar Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "RIGHT", "DOWN"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "400 per shell",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Sentries/Mortar_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Autocannon Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "UP", "LEFT", "UP"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "300 projectile + 150 explosion",
+    "armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
+    "icon_path": "Sentries/Autocannon_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Rocket Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "RIGHT", "LEFT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "300 projectile + 200 explosion",
+    "armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
+    "icon_path": "Sentries/Rocket_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "EMS Mortar Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "DOWN", "RIGHT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "N/A (Stun Only)",
+    "armor_penetration": "N/A",
+    "icon_path": "Sentries/EMS_Mortar_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "A/FLAM-40 Flame Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "DOWN", "UP", "UP"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "Fire DoT + Puddle Fire",
+    "armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "icon_path": "Sentries/Flame_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "A/LAS-98 Laser Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "DOWN", "UP", "LEFT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "300 damage/sec (Laser)",
+    "armor_penetration": "AP 4 (Medium+)",
+    "icon_path": "Sentries/Laser_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "A/TX-11 Gas Mortar Sentry",
+    "sequence": ["DOWN", "UP", "RIGHT", "DOWN", "LEFT", "RIGHT"],
+    "cooldown": "180s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "150 projectile + Gas DoT",
+    "armor_penetration": "Projectile: AP 3 / Gas DoT bypasses armor",
+    "icon_path": "Sentries/Gas_Mortar_Sentry_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Tesla Tower",
+    "sequence": ["DOWN", "UP", "RIGHT", "UP", "LEFT", "RIGHT"],
+    "cooldown": "150s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Sentries",
+    "damage": "600 per arc",
+    "armor_penetration": "AP 4 (Medium+)",
+    "icon_path": "Sentries/Tesla_Tower_Stratagem_Icon.svg"
+  }
+]

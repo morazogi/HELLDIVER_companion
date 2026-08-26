@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Eagle Strafing Run",
+    "sequence": ["UP", "RIGHT", "RIGHT"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "3",
+    "category": "Eagle Strikes",
+    "damage": "150 per round",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Eagle_Strikes/Eagle_Strafing_Run_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle Airstrike",
+    "sequence": ["UP", "RIGHT", "DOWN", "RIGHT"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "2",
+    "category": "Eagle Strikes",
+    "damage": "500 projectile + 800 explosion per bomb",
+    "armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 5",
+    "icon_path": "Eagle_Strikes/Eagle_Airstrike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle Cluster Bomb",
+    "sequence": ["UP", "RIGHT", "DOWN", "DOWN", "RIGHT"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "4",
+    "category": "Eagle Strikes",
+    "damage": "350 per cluster bomb",
+    "armor_penetration": "AP 3 (Medium)",
+    "icon_path": "Eagle_Strikes/Eagle_Cluster_Bomb_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle Napalm Airstrike",
+    "sequence": ["UP", "RIGHT", "DOWN", "UP"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "2",
+    "category": "Eagle Strikes",
+    "damage": "250 explosion + 60 damage/tick (Fire DoT)",
+    "armor_penetration": "Explosion: AP 3 / Fire DoT: AP 4",
+    "icon_path": "Eagle_Strikes/Eagle_Napalm_Airstrike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle Smoke Strike",
+    "sequence": ["UP", "RIGHT", "UP", "DOWN"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "2",
+    "category": "Eagle Strikes",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Eagle_Strikes/Eagle_Smoke_Strike_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle 110mm Rocket Pods",
+    "sequence": ["UP", "RIGHT", "UP", "LEFT"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "2",
+    "category": "Eagle Strikes",
+    "damage": "600 projectile + 200 explosion per rocket",
+    "armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 5 (Heavy)",
+    "icon_path": "Eagle_Strikes/Eagle_110mm_Rocket_Pods_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle 500kg Bomb",
+    "sequence": ["UP", "RIGHT", "DOWN", "DOWN", "DOWN"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "1",
+    "category": "Eagle Strikes",
+    "damage": "1400 projectile + 1200 explosion",
+    "armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "icon_path": "Eagle_Strikes/Eagle_500kg_Bomb_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Eagle Rearm",
+    "sequence": ["UP", "UP", "LEFT", "UP", "RIGHT"],
+    "cooldown": "120s",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Ship/Eagle_Rearm_Stratagem_Icon.svg"
+  }
+]

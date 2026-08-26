@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Reinforce",
+    "sequence": ["UP", "DOWN", "RIGHT", "LEFT", "UP"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A (Hellpod impact deals 300 explosion)",
+    "armor_penetration": "Hellpod Impact: AP 10 (Massive) / Explosion: AP 5",
+    "icon_path": "Ship/Reinforce_Stratagem_Icon.svg"
+  },
+  {
+    "name": "SOS Beacon",
+    "sequence": ["UP", "DOWN", "RIGHT", "UP"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "1",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Ship/SOS_Beacon_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Resupply",
+    "sequence": ["DOWN", "DOWN", "UP", "RIGHT"],
+    "cooldown": "160s",
+    "call_in_time": "15s",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "Hellpod Impact: AP 10 (Massive)",
+    "icon_path": "Ship/Resupply_Stratagem_Icon.svg"
+  },
+  {
+    "name": "SEAF Artillery",
+    "sequence": ["RIGHT", "UP", "UP", "DOWN"],
+    "cooldown": "N/A",
+    "call_in_time": "2s",
+    "uses": "1-5 (Depending on loaded shells)",
+    "category": "Mission Stratagems",
+    "damage": "Varies by shell type",
+    "armor_penetration": "Varies (Explosive: AP 6 / Mini-Nuke: AP 7 / EMS: N/A)",
+    "icon_path": "Objective/SEAF_Artillery_TO_Icon.svg"
+  },
+  {
+    "name": "Hellbomb",
+    "sequence": ["DOWN", "UP", "LEFT", "DOWN", "UP", "RIGHT", "DOWN", "UP"],
+    "cooldown": "30s",
+    "call_in_time": "3s",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "4000 explosion",
+    "armor_penetration": "AP 10 (Massive)",
+    "icon_path": "Objective/Hellbomb_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Portable Hellbomb",
+    "sequence": ["DOWN", "UP", "LEFT", "DOWN", "UP", "RIGHT", "DOWN", "LEFT"],
+    "cooldown": "480s",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "4000 explosion",
+    "armor_penetration": "AP 10 (Massive)",
+    "icon_path": "Backpacks/Portable_Hellbomb_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Prospecting Drill",
+    "sequence": ["DOWN", "DOWN", "LEFT", "RIGHT", "DOWN", "DOWN"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Objective/Prospecting_Drill_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Super Earth Flag",
+    "sequence": ["DOWN", "UP", "DOWN", "UP"],
+    "cooldown": "N/A",
+    "call_in_time": "5s",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Objective/Super_Earth_Flag_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Upload Data",
+    "sequence": ["DOWN", "DOWN", "UP", "UP", "UP"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Objective/Start_Upload_Stratagem_Icon.svg"
+  },
+  {
+    "name": "SSSD Delivery",
+    "sequence": ["DOWN", "DOWN", "DOWN", "UP", "UP"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Objective/SSSD_Delivery_Stratagem_Icon.svg"
+  },
+  {
+    "name": "Seismic Probe",
+    "sequence": ["UP", "UP", "LEFT", "RIGHT", "DOWN", "DOWN"],
+    "cooldown": "N/A",
+    "call_in_time": "Instant",
+    "uses": "Unlimited",
+    "category": "Mission Stratagems",
+    "damage": "N/A",
+    "armor_penetration": "N/A",
+    "icon_path": "Objective/Seismic_Probe_Stratagem_Icon.svg"
+  }
+]

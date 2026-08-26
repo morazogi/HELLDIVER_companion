@@ -1,0 +1,628 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              HD WRISTPAD — COMPLETE PROJECT WALKTHROUGH                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+══════════════════════════════════════════════════════════════════════════════
+  WHAT IS THIS PROJECT?
+══════════════════════════════════════════════════════════════════════════════
+
+  This is a Helldivers 2 Stratagem input system split into two apps:
+
+  ┌─────────────────────────────────┬──────────────────────────────────────┐
+  │ App                             │ Role                                 │
+  ├─────────────────────────────────┼──────────────────────────────────────┤
+  │ HellDIvers2WristPad (Android)   │ The "remote control" — you swipe     │
+  │ Kotlin / Compose / Hilt         │ stratagem codes on your phone        │
+  ├─────────────────────────────────┼──────────────────────────────────────┤
+  │ windows_companion (Windows)     │ The "keyboard robot" — receives      │
+  │ C# / WPF / ASP.NET WebSockets  │ swipes and presses keys into game    │
+  └─────────────────────────────────┴──────────────────────────────────────┘
+
+  They talk over WebSocket on your local WiFi network.
+
+
+══════════════════════════════════════════════════════════════════════════════
+  DIRECTORY STRUCTURE
+══════════════════════════════════════════════════════════════════════════════
+
+  HELLDIVER_companion/
+  │
+  ├── HellDIvers2WristPad_android_app/          ◄── Android phone app
+  │   ├── app/
+  │   │   ├── src/main/
+  │   │   │   ├── AndroidManifest.xml           ◄── App declaration & permissions
+  │   │   │   ├── assets/                       ◄── Stratagem JSON data + icons
+  │   │   │   │   ├── stratagems_*.json         ◄── 8 files of stratagem definitions
+  │   │   │   │   ├── a/                        ◄── Arrow direction SVG icons
+  │   │   │   │   ├── i/                        ◄── Stratagem SVG icons (by category)
+  │   │   │   │   └── p/                        ◄── Armor penetration WebP icons
+  │   │   │   └── java/.../helldivers2wrist_pad/
+  │   │   │       ├── HDWristPadApp.kt          ◄── Application class (Hilt + Coil)
+  │   │   │       ├── MainActivity.kt           ◄── All UI screens (Compose)
+  │   │   │       ├── di/AppModule.kt           ◄── Hilt dependency injection
+  │   │   │       ├── model/
+  │   │   │       │   ├── Direction.kt          ◄── UP/DOWN/LEFT/RIGHT enum
+  │   │   │       │   └── Stratagem.kt          ◄── Stratagem data class
+  │   │   │       ├── network/
+  │   │   │       │   ├── Protocol.kt           ◄── WebSocket message types
+  │   │   │       │   └── WebSocketManager.kt   ◄── WebSocket client
+  │   │   │       ├── ui/theme/
+  │   │   │       │   ├── Color.kt              ◄── Color palette
+  │   │   │       │   └── Type.kt               ◄── Typography
+  │   │   │       └── viewmodel/
+  │   │   │           └── StratagemViewModel.kt ◄── Core logic (brain of the app)
+  │   │   └── build.gradle.kts                  ◄── App-level dependencies
+  │   ├── gradle/libs.versions.toml             ◄── Version catalog
+  │   ├── build.gradle.kts                      ◄── Project-level build
+  │   └── settings.gradle.kts                   ◄── Project settings
+  │
+  └── windows_companion_windows_app/            ◄── Windows PC app
+      ├── App.xaml                              ◄── WPF application definition
+      ├── App.xaml.cs                           ◄── App code-behind (empty)
+      ├── MainWindow.xaml                       ◄── UI layout (IP, port, status)
+      ├── MainWindow.xaml.cs                    ◄── Startup logic (wires everything)
+      ├── HDWristPadCompanion.csproj            ◄── .NET project file
+      ├── Models/
+      │   └── Messages.cs                      ◄── JSON message models
+      └── Services/
+          ├── InputSimulator.cs                ◄── Win32 keyboard press simulator
+          └── WebSocketServerService.cs        ◄── WebSocket server (ASP.NET Kestrel)
+
+
+══════════════════════════════════════════════════════════════════════════════
+  THE BIG PICTURE — HOW IT ALL WORKS
+══════════════════════════════════════════════════════════════════════════════
+
+  In Helldivers 2, you call in stratagems by HOLDING CTRL and pressing a
+  sequence of ARROW KEYS (e.g. ↑→↓↓↓ for Eagle 500kg Bomb).
+  This project lets you do that from your phone.
+
+  ┌──────────────────┐              ┌──────────────────┐         ┌──────────┐
+  │  📱 Android App   │   WiFi WS    │  🖥️ Windows App   │         │ 🎮 HD2   │
+  │  (your phone)    │◄────────────►│  (your PC)       │────────►│ (game)   │
+  └──────────────────┘              └──────────────────┘         └──────────┘
+
+  Step-by-step:
+
+  Phone                              PC                        Game
+  ─────                              ──                        ────
+  1. User opens app
+  2. Enters PC's IP address
+  3. Taps CONNECT ─── ws://IP:8765/ ──►  Server accepts connection
+  4. Picks loadout (up to 20 stratagems)
+  5. Taps STRATAGEMS
+     └─ sends mode_enter ─────────────►  InputSimulator.ModeEnter()
+                                         └─ Holds Left Ctrl ──────►  Ctrl held
+     ◄── ack ─────────────────────────
+
+  6. User swipes UP
+     └─ sends input: UP ──────────────►  InputSimulator.TapDirection("UP")
+                                         └─ Taps ↑ arrow key ────►  ↑ pressed
+     ◄── ack ─────────────────────────
+
+  7. User swipes RIGHT
+     └─ sends input: RIGHT ───────────►  InputSimulator.TapDirection("RIGHT")
+                                         └─ Taps → arrow key ────►  → pressed
+     ◄── ack ─────────────────────────
+
+     ... (repeat for each direction in the sequence) ...
+
+  8. User taps EXIT
+     └─ sends mode_exit ──────────────►  InputSimulator.ModeExit()
+                                         └─ Releases Left Ctrl ──►  Ctrl released
+     ◄── ack ─────────────────────────
+
+
+══════════════════════════════════════════════════════════════════════════════
+  THE WEBSOCKET PROTOCOL
+══════════════════════════════════════════════════════════════════════════════
+
+  Every message has an "id" field (UUID). The PC always responds with an ack.
+  The phone waits 500ms for the ack and retries up to 3 times.
+
+  ┌──────────────┬───────────┬───────────────────────────────────────────────┐
+  │ Message      │ Direction │ What Happens on PC                            │
+  ├──────────────┼───────────┼───────────────────────────────────────────────┤
+  │ mode_enter   │ Phone→PC  │ Holds down Left Ctrl                         │
+  │ input        │ Phone→PC  │ Taps an arrow key (UP/DOWN/LEFT/RIGHT)       │
+  │ mode_exit    │ Phone→PC  │ Releases Left Ctrl                           │
+  │ ping         │ Phone→PC  │ Heartbeat keepalive (every 30s)              │
+  │ ack          │ PC→Phone  │ Confirms message was received                │
+  └──────────────┴───────────┴───────────────────────────────────────────────┘
+
+  Example JSON messages:
+    Phone sends:  {"type":"mode_enter","id":"abc-123"}
+    PC responds:  {"type":"ack","id":"abc-123"}
+
+    Phone sends:  {"type":"input","id":"def-456","direction":"UP"}
+    PC responds:  {"type":"ack","id":"def-456"}
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     PART 1: THE ANDROID APP                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+══════════════════════════════════════════════════════════════════════════════
+  STARTUP SEQUENCE
+══════════════════════════════════════════════════════════════════════════════
+
+  Android OS launches app
+      │
+      ├──► AndroidManifest.xml
+      │       ├── android:name=".HDWristPadApp"  ──►  HDWristPadApp.kt
+      │       └── intent-filter MAIN/LAUNCHER    ──►  MainActivity.kt
+      │
+      ├──► HDWristPadApp.kt
+      │       ├── @HiltAndroidApp  ──►  Hilt DI container starts
+      │       └── ImageLoaderFactory  ──►  Coil configured with SVG decoder
+      │
+      └──► MainActivity.kt
+              ├── Hides system bars (full immersive mode)
+              ├── Keeps screen on
+              ├── Injects WebSocketManager via Hilt
+              └── setContent { HDWristPadContent() }
+                      │
+                      ├── Disconnected/Failed  ──►  ConnectionScreen
+                      ├── Connecting           ──►  Loading spinner
+                      └── Connected            ──►  Screen navigation:
+                            │
+                            ├── 1. LOADOUT_SELECT  (pick your stratagems)
+                            ├── 2. MAIN            (module hub)
+                            └── 3. STRATAGEM_MODULE (swipe to input codes)
+
+
+══════════════════════════════════════════════════════════════════════════════
+  FILE-BY-FILE BREAKDOWN (ANDROID)
+══════════════════════════════════════════════════════════════════════════════
+
+  ── AndroidManifest.xml ─────────────────────────────────────────────────
+  Path: HellDIvers2WristPad_android_app/app/src/main/AndroidManifest.xml
+
+  Declares the app. Key things:
+    • android:name=".HDWristPadApp" — sets the custom Application class
+    • android:screenOrientation="landscape" — locked landscape
+    • android:usesCleartextTraffic="true" — needed for ws:// (non-TLS)
+    • Permissions: INTERNET (WebSocket) and VIBRATE (haptic feedback)
+    • Single Activity: MainActivity, marked as the launcher
+
+
+  ── HDWristPadApp.kt ────────────────────────────────────────────────────
+  Path: .../java/com/example/helldivers2wrist_pad/HDWristPadApp.kt
+
+  The Application subclass. Two jobs:
+    1. @HiltAndroidApp — bootstraps Hilt dependency injection
+    2. ImageLoaderFactory — configures Coil with SVG decoder for icons
+
+
+  ── MainActivity.kt ─────────────────────────────────────────────────────
+  Path: .../java/com/example/helldivers2wrist_pad/MainActivity.kt
+
+  The ONLY Activity. Contains ALL the Compose UI. It:
+    • Hides system bars (full immersive)
+    • Keeps screen on (FLAG_KEEP_SCREEN_ON)
+    • Sets up dark Material 3 theme (Amber/Military Yellow palette)
+    • Injects WebSocketManager via Hilt
+
+  Screens defined inside this file:
+  ┌──────────────────┬────────────────────┬─────────────────────────────────┐
+  │ Screen           │ Composable          │ What It Does                    │
+  ├──────────────────┼────────────────────┼─────────────────────────────────┤
+  │ —                │ ConnectionScreen    │ IP+port fields. Tap CONNECT.    │
+  │ LOADOUT_SELECT   │ LoadoutSelection    │ Pick up to 20 stratagems.       │
+  │ MAIN             │ MainScreen          │ Hub: STRATAGEMS / MAP / SYSTEMS │
+  │ STRATAGEM_MODULE │ StratagemModule     │ Swipe to input codes! Core UI.  │
+  └──────────────────┴────────────────────┴─────────────────────────────────┘
+
+
+  ── Direction.kt ────────────────────────────────────────────────────────
+  Path: .../model/Direction.kt
+
+  Simple serializable enum: UP, DOWN, LEFT, RIGHT
+  Represents a single swipe direction / arrow key.
+
+
+  ── Stratagem.kt ────────────────────────────────────────────────────────
+  Path: .../model/Stratagem.kt
+
+  Serializable data class with fields:
+    • name         — e.g. "Eagle 500kg Bomb"
+    • sequence     — e.g. [UP, RIGHT, DOWN, DOWN, DOWN]
+    • category     — e.g. "Eagle Strikes"
+    • iconPath     — path to SVG icon in assets
+    • cooldown, damage, armorPenetration, callInTime, uses
+
+
+  ── Protocol.kt ─────────────────────────────────────────────────────────
+  Path: .../network/Protocol.kt
+
+  Defines 5 message types as a sealed class:
+    • ModeEnter  — tells PC to hold Left Ctrl
+    • ModeExit   — tells PC to release Left Ctrl
+    • Input      — tells PC to tap an arrow key (has direction field)
+    • Ping       — heartbeat keepalive
+    • Ack        — server acknowledgment
+
+
+  ── WebSocketManager.kt ─────────────────────────────────────────────────
+  Path: .../network/WebSocketManager.kt
+
+  The WebSocket CLIENT. Singleton injected by Hilt.
+    • connect(ip, port)  — opens ws://<ip>:<port>/ via Ktor + OkHttp
+    • disconnect()       — closes the session
+    • sendMessage()      — sends JSON, waits 500ms for ack, retries 3x
+    • connectionState    — StateFlow (Disconnected/Connecting/Connected/Failed)
+    • Heartbeat          — sends ping every 30 seconds
+    • Ack tracking       — ConcurrentHashMap matches acks to sent messages by ID
+
+  ⚠ Note: WebSocketManager is provided by Hilt automatically via
+    @Singleton + @Inject constructor() — no explicit provider needed.
+
+
+  ── AppModule.kt ────────────────────────────────────────────────────────
+  Path: .../di/AppModule.kt
+
+  Hilt module. Provides a Vibrator instance for haptic feedback.
+
+
+  ── StratagemViewModel.kt ───────────────────────────────────────────────
+  Path: .../viewmodel/StratagemViewModel.kt
+
+  The BRAIN of the app. Hilt-injected ViewModel.
+
+  ┌─ Data Loading ─────────────────────────────────────────────────────┐
+  │ loadStratagems() — reads 8 JSON files from assets, deserializes   │
+  │ into Stratagem objects, prepends icon paths with                   │
+  │ "file:///android_asset/i/"                                         │
+  └────────────────────────────────────────────────────────────────────┘
+
+  ┌─ Loadout Management ───────────────────────────────────────────────┐
+  │ toggleSelection(id) — add/remove stratagems (max 20)               │
+  │ Auto-adds Eagle Rearm when any Eagle strike is selected            │
+  │ Auto-removes Eagle Rearm when all Eagle strikes are deselected     │
+  └────────────────────────────────────────────────────────────────────┘
+
+  ┌─ Gesture Processing (the core loop) ───────────────────────────────┐
+  │ onGesture(direction):                                               │
+  │   1. Append direction to inputBuffer                                │
+  │   2. Send Message.Input over WebSocket to PC                        │
+  │   3. Filter candidates matching current buffer                      │
+  │      ├── No candidates  → handleFailure (vibrate, red flash, reset) │
+  │      ├── Exact match    → handleSuccess (vibrate, green flash, CD)  │
+  │      └── Partial match  → UI highlights matching stratagems         │
+  └────────────────────────────────────────────────────────────────────┘
+
+  ┌─ Cooldown System ──────────────────────────────────────────────────┐
+  │ startCooldown(stratagem) — timer based on cooldown string           │
+  │ cooldowns map: stratagemId → endTimeMillis                          │
+  │ UI polls System.currentTimeMillis() every 100ms for progress bars   │
+  └────────────────────────────────────────────────────────────────────┘
+
+  ┌─ Eagle Strike System ──────────────────────────────────────────────┐
+  │                                                                     │
+  │   Eagle Strike used                                                 │
+  │       │                                                             │
+  │       ▼                                                             │
+  │   Deduct 1 use                                                      │
+  │       │                                                             │
+  │       ▼                                                             │
+  │   Apply 15s universal Eagle cooldown (all Eagles)                   │
+  │       │                                                             │
+  │       ├── All uses = 0?  ──YES──►  Auto-trigger Rearm (120s)       │
+  │       │                              All Eagles locked for 120s     │
+  │       │                              Then: restore all uses to max  │
+  │       │                                                             │
+  │       └── Uses remaining ──────►  Wait for next input               │
+  │                                                                     │
+  │   Manual Rearm also available via "Eagle Rearm" stratagem (120s)   │
+  │                                                                     │
+  └────────────────────────────────────────────────────────────────────┘
+
+
+  ── Color.kt ────────────────────────────────────────────────────────
+  Path: .../ui/theme/Color.kt
+
+    • Amber (#FFB000)         — primary: borders, text, buttons
+    • MilitaryYellow (#FFD700) — secondary accent
+    • NearBlack (#0A0A0A)     — background
+    • DarkGray (#333333)      — surface/card backgrounds
+    • SuccessGreen (#4CAF50)  — successful stratagem activation
+    • FailureRed (#F44336)    — failed input sequence
+
+
+  ── Assets (JSON Data) ──────────────────────────────────────────────
+  Path: HellDIvers2WristPad_android_app/app/src/main/assets/
+
+  8 JSON files:
+    • stratagems_support.json     — Support weapons
+    • stratagems_orbital.json     — Orbital strikes
+    • stratagems_eagle.json       — Eagle strikes + Eagle Rearm
+    • stratagems_backpacks.json   — Backpack stratagems
+    • stratagems_sentries.json    — Sentry turrets
+    • stratagems_vehicles.json    — Vehicles
+    • stratagems_emplacements.json — Emplacements
+    • stratagems_mission.json     — Mission (Reinforce, SOS, Resupply)
+
+  Example entry (from stratagems_eagle.json):
+  {
+    "name": "Eagle 500kg Bomb",
+    "sequence": ["UP", "RIGHT", "DOWN", "DOWN", "DOWN"],
+    "cooldown": "15s",
+    "call_in_time": "0s",
+    "uses": "1",
+    "category": "Eagle Strikes",
+    "damage": "1400 projectile + 1200 explosion",
+    "armor_penetration": "Projectile: AP 7 / Explosion: AP 6",
+    "icon_path": "Eagle_Strikes/Eagle_500kg_Bomb_Stratagem_Icon.svg"
+  }
+
+
+══════════════════════════════════════════════════════════════════════════════
+  GESTURE → KEYPRESS FLOW (ANDROID SIDE)
+══════════════════════════════════════════════════════════════════════════════
+
+  User swipes on screen
+      │
+      ▼
+  detectDragGestures in StratagemModule
+      │  (calculates total dx and dy)
+      ▼
+  Determines Direction (larger axis wins, needs min 80dp)
+      │
+      ▼
+  viewModel.onGesture(direction)
+      ├── Appends direction to inputBuffer
+      ├── Sends Message.Input over WebSocket to PC
+      └── Filters candidates matching current buffer
+              │
+              ├── No candidates left ──► handleFailure()
+              │                            • Vibrate (250ms buzz)
+              │                            • Flash screen RED
+              │                            • Reset buffer
+              │
+              ├── Exact match found ───► handleSuccess()
+              │                            • Vibrate (double tap)
+              │                            • Flash screen GREEN
+              │                            • Start cooldown timer
+              │                            • Handle Eagle uses
+              │                            • Reset buffer
+              │
+              └── Partial match ───────► UI highlights matching
+                                           stratagems in real-time
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   PART 2: THE WINDOWS COMPANION APP                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+══════════════════════════════════════════════════════════════════════════════
+  STARTUP SEQUENCE
+══════════════════════════════════════════════════════════════════════════════
+
+  Windows launches .exe
+      │
+      ├──► App.xaml
+      │       └── StartupUri="MainWindow.xaml"  ──►  Opens MainWindow
+      │
+      └──► MainWindow constructor
+              ├── Creates InputSimulator instance
+              ├── Creates WebSocketServerService(inputSimulator)
+              ├── Hooks up event handlers:
+              │       ├── OnClientCountChanged  → UpdateClientCount (UI)
+              │       └── OnCommandReceived     → HandleCommandReceived (UI)
+              ├── DisplayLocalIPs()  — shows your PC's IP addresses
+              └── _server.StartAsync()  — starts Kestrel on port 8765
+                      │
+                      └── Listening on ws://0.0.0.0:8765/
+
+
+══════════════════════════════════════════════════════════════════════════════
+  FILE-BY-FILE BREAKDOWN (WINDOWS)
+══════════════════════════════════════════════════════════════════════════════
+
+  ── App.xaml + App.xaml.cs ──────────────────────────────────────────────
+  Path: windows_companion_windows_app/App.xaml
+
+  WPF application definition. StartupUri="MainWindow.xaml" tells WPF
+  which window to open first. Code-behind is empty.
+
+
+  ── MainWindow.xaml ─────────────────────────────────────────────────────
+  Path: windows_companion_windows_app/MainWindow.xaml
+
+  The UI layout. Dark themed window (450×450) showing:
+    • Connection status indicator (gray "Waiting..." / green "Connected!")
+    • PC IP address displayed prominently in green
+    • Port number (8765) displayed in blue
+    • Tip about which IP to use (192.168.x.x or 10.x.x.x)
+    • Last command received panel
+
+
+  ── MainWindow.xaml.cs ──────────────────────────────────────────────────
+  Path: windows_companion_windows_app/MainWindow.xaml.cs
+
+  This is where EVERYTHING gets wired together:
+    1. Creates InputSimulator (the keyboard robot)
+    2. Creates WebSocketServerService, passing in the simulator
+    3. Hooks up UI event handlers:
+       • OnClientCountChanged → status indicator (green/gray)
+       • OnCommandReceived → last command with white flash
+    4. DisplayLocalIPs() — resolves DNS to find local IPv4 addresses
+    5. _server.StartAsync() — auto-starts the server (fire and forget)
+    6. OnClosed → stops the server cleanly
+
+
+  ── Messages.cs ─────────────────────────────────────────────────────────
+  Path: windows_companion_windows_app/Models/Messages.cs
+
+  Three C# classes for JSON deserialization:
+    • BaseMessage  — has Id (string) + Type (string)
+    • InputMessage — extends BaseMessage, adds Direction (string)
+    • AckMessage   — for sending acknowledgments back to phone
+
+
+  ── WebSocketServerService.cs ───────────────────────────────────────────
+  Path: windows_companion_windows_app/Services/WebSocketServerService.cs
+
+  The WebSocket SERVER. Uses ASP.NET WebApplication + Kestrel.
+
+  StartAsync(port):
+    • Creates ASP.NET WebApplication
+    • Binds to http://0.0.0.0:{port} (all network interfaces)
+    • Enables WebSocket middleware
+    • Maps root path "/" to accept WebSocket upgrades
+
+  HandleWebSocketAsync(webSocket):
+    • Tracks client count (increment on connect, decrement on disconnect)
+    • Reads incoming frames in a loop
+    • Passes text frames to ProcessMessageAsync
+
+  ProcessMessageAsync(json, webSocket):
+    • Deserializes JSON to BaseMessage to read the "type" field
+    • Routes to InputSimulator:
+        "mode_enter"  →  _inputSimulator.ModeEnter()     (hold Ctrl)
+        "mode_exit"   →  _inputSimulator.ModeExit()      (release Ctrl)
+        "input"       →  _inputSimulator.TapDirection()   (tap arrow)
+        "ping"        →  no action
+    • Always sends back {"type":"ack","id":"..."} response
+
+
+  ── InputSimulator.cs ───────────────────────────────────────────────────
+  Path: windows_companion_windows_app/Services/InputSimulator.cs
+
+  The KEYBOARD ROBOT. Uses Win32 SendInput API with hardware scancodes.
+
+  ⚠ IMPORTANT: Uses SCANCODES, not virtual key codes. Many games
+  (including Helldivers 2) only respond to scancode input.
+
+  Methods:
+    • ModeEnter()           — sends Left Ctrl PRESS (key stays held)
+    • ModeExit()            — sends Left Ctrl RELEASE
+    • TapDirection(string)  — sends arrow key PRESS + RELEASE (full tap)
+
+  Scancodes used:
+  ┌──────────────┬───────────┬───────────────────────┐
+  │ Key          │ Scancode  │ Flags                 │
+  ├──────────────┼───────────┼───────────────────────┤
+  │ Left Ctrl    │ 0x1D      │ —                     │
+  │ Up Arrow     │ 0x48      │ KEYEVENTF_EXTENDEDKEY │
+  │ Down Arrow   │ 0x50      │ KEYEVENTF_EXTENDEDKEY │
+  │ Left Arrow   │ 0x4B      │ KEYEVENTF_EXTENDEDKEY │
+  │ Right Arrow  │ 0x4D      │ KEYEVENTF_EXTENDEDKEY │
+  └──────────────┴───────────┴───────────────────────┘
+
+
+══════════════════════════════════════════════════════════════════════════════
+  MESSAGE → KEYPRESS FLOW (WINDOWS SIDE)
+══════════════════════════════════════════════════════════════════════════════
+
+  WebSocket message arrives
+      │
+      ▼
+  ProcessMessageAsync parses JSON
+      │
+      ├── type = "mode_enter"
+      │       └──► InputSimulator.ModeEnter()  →  Holds Left Ctrl
+      │
+      ├── type = "input"  (direction: "UP")
+      │       └──► InputSimulator.TapDirection("UP")  →  Taps ↑ arrow
+      │
+      ├── type = "mode_exit"
+      │       └──► InputSimulator.ModeExit()  →  Releases Left Ctrl
+      │
+      └── type = "ping"
+              └──► No action (just ack)
+      │
+      ▼
+  Send {"type":"ack","id":"..."} back to phone
+
+
+══════════════════════════════════════════════════════════════════════════════
+  HOW TO RUN
+══════════════════════════════════════════════════════════════════════════════
+
+  ── Step 1: Start the Windows Companion (on your PC) ────────────────────
+
+    cd windows_companion_windows_app
+    dotnet run
+
+  A window pops up showing your PC's IP address and port 8765.
+  Leave it running.
+
+  ⚠ If Windows Firewall prompts you, click ALLOW. Otherwise your phone
+    won't be able to connect.
+
+
+  ── Step 2: Install the Android App (on your phone) ─────────────────────
+
+  Option A — From Android Studio:
+    1. Open HellDIvers2WristPad_android_app in Android Studio
+    2. Connect your phone via USB (USB Debugging must be enabled)
+    3. Click the green ▶ Run button
+
+  Option B — From command line:
+    cd HellDIvers2WristPad_android_app
+    .\gradlew.bat installDebug
+
+  Note: Your phone needs Android 13+ (API 33) since minSdk = 33.
+
+
+  ── Step 3: Connect Them ────────────────────────────────────────────────
+
+    1. Phone and PC must be on the SAME WiFi network
+    2. On the phone app, enter the IP address shown on the PC window
+    3. Port should be 8765 (default)
+    4. Tap CONNECT
+    5. PC window should show "App Connected!" in green
+
+
+  ── Step 4: Use It With Helldivers 2 ────────────────────────────────────
+
+    1. Launch Helldivers 2 on your PC
+    2. On the phone: pick your loadout → CONFIRM LOADOUT → STRATAGEMS
+    3. This sends mode_enter → PC holds Ctrl
+    4. SWIPE directions on your phone to input the stratagem code
+    5. Tap EXIT when done → releases Ctrl
+
+
+══════════════════════════════════════════════════════════════════════════════
+  SUMMARY: WHAT STARTS WHAT
+══════════════════════════════════════════════════════════════════════════════
+
+  ANDROID:
+    OS starts  ──►  HDWristPadApp (Hilt DI boots)
+                        │
+                        ▼
+                    MainActivity (injects WebSocketManager)
+                        │
+                        ▼
+                    ConnectionScreen (user enters IP, taps CONNECT)
+                        │
+                        ▼
+                    WebSocketManager.connect() opens WebSocket
+                        │
+                        ▼
+                    User picks loadout → enters Stratagem Module
+                        │
+                        ▼
+                    Swiping sends mode_enter + input messages to PC
+
+  WINDOWS:
+    OS runs .exe  ──►  App.xaml  ──►  MainWindow
+                                        │
+                                        ▼
+                                    InputSimulator + WebSocketServerService
+                                        │
+                                        ▼
+                                    Server starts on port 8765
+                                        │
+                                        ▼
+                                    Phone connects → receives messages
+                                        │
+                                        ▼
+                                    InputSimulator presses real keyboard keys
+                                        │
+                                        ▼
+                                    Helldivers 2 receives the stratagem input
