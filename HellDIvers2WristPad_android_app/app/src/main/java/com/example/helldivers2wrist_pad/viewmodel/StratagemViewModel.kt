@@ -54,6 +54,14 @@ class StratagemViewModel @Inject constructor(
     private val _isRearming = MutableStateFlow(false)
     val isRearming: StateFlow<Boolean> = _isRearming.asStateFlow()
 
+    // Active stratagem being inputted on the Input Screen
+    private val _activeStratagem = MutableStateFlow<Stratagem?>(null)
+    val activeStratagem: StateFlow<Stratagem?> = _activeStratagem.asStateFlow()
+
+    // Tracks which arrow in the sequence the user needs to enter next
+    private val _currentInputIndex = MutableStateFlow(0)
+    val currentInputIndex: StateFlow<Int> = _currentInputIndex.asStateFlow()
+
     init {
         loadStratagems()
     }
@@ -152,9 +160,31 @@ class StratagemViewModel @Inject constructor(
         _isRearming.value = false
     }
 
+    /**
+     * Called when the user taps a stratagem icon on the grid.
+     * Sets the active stratagem and resets input state.
+     */
+    fun selectStratagem(stratagem: Stratagem) {
+        _activeStratagem.value = stratagem
+        _currentInputIndex.value = 0
+        _inputBuffer.value = emptyList()
+    }
+
+    /**
+     * Called when leaving the Input Screen back to the grid.
+     * Clears active stratagem and resets input state.
+     */
+    fun clearActiveStratagem() {
+        _activeStratagem.value = null
+        _currentInputIndex.value = 0
+        _inputBuffer.value = emptyList()
+    }
+
     fun onGesture(direction: Direction) {
         if (_isSuccess.value || _isFailure.value) return
         if (webSocketManager.connectionState.value !is WebSocketManager.ConnectionState.Connected) return
+
+        val active = _activeStratagem.value ?: return
 
         viewModelScope.launch {
             val newBuffer = _inputBuffer.value + direction
@@ -162,20 +192,19 @@ class StratagemViewModel @Inject constructor(
 
             webSocketManager.sendMessage(Message.Input(UUID.randomUUID().toString(), direction))
 
-            val activeLoadout = _allStratagems.value.filter { strat ->
-                strat.id?.let { _selectedIds.value.contains(it) } ?: false
-            }
-            val newCandidates = activeLoadout.filter { it.sequence.take(newBuffer.size) == newBuffer }
-            
-            _candidates.value = newCandidates
+            val expectedDir = active.sequence.getOrNull(_currentInputIndex.value)
 
-            if (newCandidates.isEmpty()) {
-                handleFailure()
-            } else {
-                val match = newCandidates.find { it.sequence == newBuffer }
-                if (match != null) {
+            if (direction == expectedDir) {
+                // Correct input
+                _currentInputIndex.value = _currentInputIndex.value + 1
+
+                // Check if the full sequence is complete
+                if (_currentInputIndex.value >= active.sequence.size) {
                     handleSuccess()
                 }
+            } else {
+                // Wrong input — reset with Ctrl flicker
+                handleFailureWithCtrlReset()
             }
         }
     }
@@ -315,6 +344,31 @@ class StratagemViewModel @Inject constructor(
             vibrateFailure()
             delay(500)
             resetModule()
+            _isFailure.value = false
+        }
+    }
+
+    /**
+     * On wrong input: vibrate, release Ctrl briefly, re-press Ctrl
+     * (to reset the in-game stratagem menu), then reset the arrow sequence.
+     */
+    private fun handleFailureWithCtrlReset() {
+        viewModelScope.launch {
+            _isFailure.value = true
+            vibrateFailure()
+
+            // Release Ctrl
+            webSocketManager.sendMessage(Message.ModeExit(UUID.randomUUID().toString()))
+            // Short pause so the game registers the release
+            delay(200)
+            // Re-press Ctrl to re-open the stratagem menu
+            webSocketManager.sendMessage(Message.ModeEnter(UUID.randomUUID().toString()))
+
+            // Reset input progress
+            _currentInputIndex.value = 0
+            _inputBuffer.value = emptyList()
+
+            delay(300)
             _isFailure.value = false
         }
     }

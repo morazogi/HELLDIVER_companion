@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -113,11 +112,8 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                     onModuleSelect = { module ->
                         when (module) {
                             Module.STRATAGEMS -> {
-                                scope.launch {
-                                    webSocketManager.sendMessage(Message.ModeEnter(UUID.randomUUID().toString()))
-                                    viewModel.startSession()
-                                    currentScreen = Screen.STRATAGEM_MODULE
-                                }
+                                viewModel.startSession()
+                                currentScreen = Screen.STRATAGEM_MODULE
                             }
                             else -> Toast.makeText(context, "MODULE OFFLINE - COMING SOON", Toast.LENGTH_SHORT).show()
                         }
@@ -136,9 +132,46 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                     viewModel = viewModel,
                     webSocketManager = webSocketManager,
                     onExit = {
+                        currentScreen = Screen.MAIN
+                    },
+                    onFreeInput = {
+                        scope.launch {
+                            webSocketManager.sendMessage(Message.ModeEnter(UUID.randomUUID().toString()))
+                            currentScreen = Screen.FREE_INPUT
+                        }
+                    },
+                    onStratagemSelect = { stratagem ->
+                        scope.launch {
+                            viewModel.selectStratagem(stratagem)
+                            webSocketManager.sendMessage(Message.ModeEnter(UUID.randomUUID().toString()))
+                            currentScreen = Screen.STRATAGEM_INPUT
+                        }
+                    }
+                )
+                Screen.STRATAGEM_INPUT -> StratagemInputScreen(
+                    viewModel = viewModel,
+                    webSocketManager = webSocketManager,
+                    onBack = {
                         scope.launch {
                             webSocketManager.sendMessage(Message.ModeExit(UUID.randomUUID().toString()))
-                            currentScreen = Screen.MAIN
+                            viewModel.clearActiveStratagem()
+                            currentScreen = Screen.STRATAGEM_MODULE
+                        }
+                    },
+                    onSuccess = {
+                        scope.launch {
+                            webSocketManager.sendMessage(Message.ModeExit(UUID.randomUUID().toString()))
+                            viewModel.clearActiveStratagem()
+                            currentScreen = Screen.STRATAGEM_MODULE
+                        }
+                    }
+                )
+                Screen.FREE_INPUT -> FreeInputScreen(
+                    webSocketManager = webSocketManager,
+                    onBack = {
+                        scope.launch {
+                            webSocketManager.sendMessage(Message.ModeExit(UUID.randomUUID().toString()))
+                            currentScreen = Screen.STRATAGEM_MODULE
                         }
                     }
                 )
@@ -147,7 +180,7 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
     }
 }
 
-enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE }
+enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE, STRATAGEM_INPUT, FREE_INPUT }
 enum class Module { STRATAGEMS, MAP, SYSTEMS }
 
 @Composable
@@ -473,15 +506,18 @@ fun InfoStat(label: String, value: String) {
 }
 
 @Composable
-fun StratagemModule(viewModel: StratagemViewModel, webSocketManager: WebSocketManager, onExit: () -> Unit) {
+fun StratagemModule(
+    viewModel: StratagemViewModel,
+    webSocketManager: WebSocketManager,
+    onExit: () -> Unit,
+    onFreeInput: () -> Unit,
+    onStratagemSelect: (Stratagem) -> Unit
+) {
     val allStratagems by viewModel.allStratagems.collectAsState()
     val selectedIds by viewModel.selectedIds.collectAsState()
-    val buffer by viewModel.inputBuffer.collectAsState()
     val cooldowns by viewModel.cooldowns.collectAsState()
     val remainingUses by viewModel.remainingUses.collectAsState()
     val isRearming by viewModel.isRearming.collectAsState()
-    val isSuccess by viewModel.isSuccess.collectAsState()
-    val isFailure by viewModel.isFailure.collectAsState()
     val connectionState by webSocketManager.connectionState.collectAsState()
     
     // Pulse for real-time timer updates
@@ -500,8 +536,224 @@ fun StratagemModule(viewModel: StratagemViewModel, webSocketManager: WebSocketMa
         allStratagems.filter { it.id?.let { id -> selectedIds.contains(id) } ?: false }
     }
 
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().background(DarkGray).padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text("STRATAGEM COMPUTER", color = Amber, style = Typography.titleLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(8.dp).background(if (connectionState is WebSocketManager.ConnectionState.Connected) SuccessGreen else FailureRed))
+                    Spacer(Modifier.width(8.dp))
+                    Text(if (connectionState is WebSocketManager.ConnectionState.Connected) "LINK ACTIVE" else "CONNECTION LOST", color = Color.Gray, style = Typography.labelSmall)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onFreeInput,
+                    colors = ButtonDefaults.buttonColors(containerColor = MilitaryYellow),
+                    shape = MaterialTheme.shapes.extraSmall
+                ) {
+                    Text("FREE INPUT", color = Color.Black, fontWeight = FontWeight.Bold)
+                }
+                Button(
+                    onClick = onExit,
+                    colors = ButtonDefaults.buttonColors(containerColor = FailureRed),
+                    shape = MaterialTheme.shapes.extraSmall
+                ) {
+                    Text("EXIT", color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+
+        // Stratagem Icon Grid (clickable tiles, no swipe input here)
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(4.dp)
+        ) {
+            val n = activeLoadout.size
+            if (n > 0) {
+                var bestColCount = 1
+                var maxSquareSize = 0f
+                for (c in 1..n) {
+                    val r = (n + c - 1) / c
+                    val totalSpacingW = (c - 1) * 4f
+                    val totalSpacingH = (r - 1) * 4f
+                    val itemWidth = (maxWidth.value - totalSpacingW) / c
+                    val itemHeight = (maxHeight.value - totalSpacingH) / r
+                    val squareSize = minOf(itemWidth, itemHeight)
+                    if (squareSize > maxSquareSize) {
+                        maxSquareSize = squareSize
+                        bestColCount = c
+                    }
+                }
+                
+                val columnCount = bestColCount
+                val rowCount = (n + columnCount - 1) / columnCount
+                
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+                ) {
+                    for (i in 0 until rowCount) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            for (j in 0 until columnCount) {
+                                val index = i * columnCount + j
+                                Box(
+                                    modifier = Modifier.weight(1f),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (index < n) {
+                                    val stratagem = activeLoadout[index]
+                                    val cooldownEndTime = cooldowns[stratagem.id] ?: 0L
+                                    val timeLeftMs = cooldownEndTime - currentTime
+                                    val isOnCooldown = timeLeftMs > 0
+                                    
+                                    val isEagle = stratagem.category == "Eagle Strikes"
+                                    val currentUses = remainingUses[stratagem.id] ?: 0
+                                    val isOutOfUses = isEagle && stratagem.name != "Eagle Rearm" && currentUses == 0
+                                    
+                                    val noEaglesUsed = isEagle && stratagem.name == "Eagle Rearm" && run {
+                                        val eagleStrats = activeLoadout.filter { it.category == "Eagle Strikes" && it.name != "Eagle Rearm" }
+                                        eagleStrats.all { e -> (remainingUses[e.id] ?: 0) == (e.uses?.toIntOrNull() ?: 0) }
+                                    }
+
+                                    val isGloballyDisabled = isOutOfUses || noEaglesUsed || (isRearming && isEagle)
+                                    val isDisabled = isOnCooldown || isGloballyDisabled
+
+                                    val totalCooldownSec = if (isRearming && isEagle) 120L 
+                                                         else if (isEagle && stratagem.name != "Eagle Rearm") 15L
+                                                         else stratagem.cooldown?.filter { it.isDigit() }?.toLongOrNull() ?: 1L
+                                    val progress = if (isOnCooldown) (timeLeftMs.toFloat() / (totalCooldownSec * 1000f)) else 0f
+
+                                    StratagemTile(
+                                        stratagem = stratagem,
+                                        isOnCooldown = isDisabled,
+                                        cooldownSeconds = if (isOnCooldown) (timeLeftMs / 1000).toInt() else 0,
+                                        cooldownProgress = progress,
+                                        usesLeft = if (isEagle && stratagem.name != "Eagle Rearm") currentUses else null,
+                                        onClick = { if (!isDisabled) onStratagemSelect(stratagem) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}
+
+@Composable
+fun StratagemTile(
+    stratagem: Stratagem,
+    isOnCooldown: Boolean,
+    cooldownSeconds: Int,
+    cooldownProgress: Float,
+    usesLeft: Int?,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .aspectRatio(1f)
+            .background(if (isOnCooldown) Color.Black.copy(alpha = 0.4f) else DarkGray.copy(alpha = 0.4f))
+            .border(1.dp, if (isOnCooldown) Color.Transparent else Amber.copy(alpha = 0.3f))
+            .clickable(enabled = !isOnCooldown, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        // Cooldown progress bar overlay
+        if (isOnCooldown && cooldownProgress > 0) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(cooldownProgress)
+                    .background(Amber.copy(alpha = 0.15f))
+                    .align(Alignment.CenterStart)
+            )
+        }
+
+        // Stratagem Icon
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(stratagem.iconPath)
+                .crossfade(true)
+                .decoderFactory(coil.decode.SvgDecoder.Factory())
+                .build(),
+            contentDescription = stratagem.name,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(4.dp),
+            contentScale = ContentScale.Fit,
+            colorFilter = if (isOnCooldown) {
+                ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) })
+            } else null
+        )
+
+        // Cooldown Timer
+        if (isOnCooldown && cooldownSeconds > 0) {
+            Text(
+                text = "${cooldownSeconds}S",
+                color = Color.White.copy(alpha = 0.8f),
+                style = Typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .background(Color.Black.copy(alpha = 0.4f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+        }
+
+        // Remaining Uses (Top Right)
+        if (usesLeft != null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .background(if (usesLeft > 0) MilitaryYellow.copy(alpha = 0.85f) else Color.DarkGray.copy(alpha = 0.85f))
+                    .padding(horizontal = 6.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    text = "x$usesLeft",
+                    color = Color.Black,
+                    fontWeight = FontWeight.Black,
+                    fontSize = 12.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun StratagemInputScreen(
+    viewModel: StratagemViewModel,
+    webSocketManager: WebSocketManager,
+    onBack: () -> Unit,
+    onSuccess: () -> Unit
+) {
+    val activeStratagem by viewModel.activeStratagem.collectAsState()
+    val currentInputIndex by viewModel.currentInputIndex.collectAsState()
+    val isSuccess by viewModel.isSuccess.collectAsState()
+    val isFailure by viewModel.isFailure.collectAsState()
+    val connectionState by webSocketManager.connectionState.collectAsState()
+
+    val stratagem = activeStratagem ?: return
+
     val density = LocalDensity.current
     val minSwipePx = with(density) { 80.dp.toPx() }
+
+    // Auto-navigate back on success (delay must be < ViewModel's 500ms reset)
+    LaunchedEffect(isSuccess) {
+        if (isSuccess) {
+            kotlinx.coroutines.delay(400)
+            onSuccess()
+        }
+    }
 
     val flashColor by animateColorAsState(
         targetValue = when {
@@ -541,6 +793,169 @@ fun StratagemModule(viewModel: StratagemViewModel, webSocketManager: WebSocketMa
                 )
             }
     ) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            // Top bar with back button
+            Row(
+                modifier = Modifier.fillMaxWidth().background(DarkGray).padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("INPUT SEQUENCE", color = Amber, style = Typography.titleLarge)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).background(if (connectionState is WebSocketManager.ConnectionState.Connected) SuccessGreen else FailureRed))
+                        Spacer(Modifier.width(8.dp))
+                        Text("CTRL HELD", color = SuccessGreen, style = Typography.labelSmall)
+                    }
+                }
+                Button(
+                    onClick = onBack,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray),
+                    shape = MaterialTheme.shapes.extraSmall
+                ) {
+                    Text("BACK", color = Amber, fontWeight = FontWeight.Bold)
+                }
+            }
+
+            // Main content: stratagem info + arrow sequence
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                // Stratagem icon
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(stratagem.iconPath)
+                        .crossfade(true)
+                        .decoderFactory(coil.decode.SvgDecoder.Factory())
+                        .build(),
+                    contentDescription = stratagem.name,
+                    modifier = Modifier
+                        .size(80.dp)
+                        .background(Amber.copy(alpha = 0.1f))
+                        .border(1.dp, Amber.copy(alpha = 0.3f))
+                        .padding(4.dp),
+                    contentScale = ContentScale.Fit
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                // Stratagem name
+                Text(
+                    text = stratagem.name.uppercase(),
+                    color = Amber,
+                    style = Typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp
+                )
+
+                Spacer(Modifier.height(32.dp))
+
+                // Arrow sequence with visual progress
+                Text("SWIPE THE CODE", color = Color.Gray, style = Typography.labelSmall)
+                Spacer(Modifier.height(12.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    stratagem.sequence.forEachIndexed { index, dir ->
+                        val arrowIconPath = "file:///android_asset/a/Stratagem_Arrow_${dir.name.lowercase().replaceFirstChar { it.uppercase() }}.svg"
+
+                        val arrowColor = when {
+                            index < currentInputIndex -> Color.Gray.copy(alpha = 0.4f)  // Already entered → grayed out
+                            index == currentInputIndex -> Color.White                    // Next to enter → bright
+                            else -> Amber.copy(alpha = 0.6f)                             // Upcoming → normal amber
+                        }
+
+                        val arrowSize = if (index == currentInputIndex) 44.dp else 36.dp
+
+                        AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(arrowIconPath)
+                                .crossfade(true)
+                                .decoderFactory(coil.decode.SvgDecoder.Factory())
+                                .build(),
+                            contentDescription = dir.name,
+                            modifier = Modifier.size(arrowSize),
+                            colorFilter = ColorFilter.tint(arrowColor)
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(48.dp))
+
+                // Progress indicator
+                Text(
+                    text = "${currentInputIndex} / ${stratagem.sequence.size}",
+                    color = Amber.copy(alpha = 0.6f),
+                    style = Typography.bodyLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun FreeInputScreen(
+    webSocketManager: WebSocketManager,
+    onBack: () -> Unit
+) {
+    val connectionState by webSocketManager.connectionState.collectAsState()
+    val scope = rememberCoroutineScope()
+    
+    var lastInput by remember { mutableStateOf<Pair<Long, Direction>?>(null) }
+    var flashAlpha by remember { mutableStateOf(0f) }
+
+    LaunchedEffect(lastInput) {
+        if (lastInput != null) {
+            flashAlpha = 1f
+            kotlinx.coroutines.delay(200)
+            flashAlpha = 0f
+        }
+    }
+
+    val density = LocalDensity.current
+    val minSwipePx = with(density) { 80.dp.toPx() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(NearBlack)
+            .pointerInput(Unit) {
+                var totalDrag = androidx.compose.ui.geometry.Offset.Zero
+                detectDragGestures(
+                    onDragStart = { totalDrag = androidx.compose.ui.geometry.Offset.Zero },
+                    onDrag = { change, dragAmount ->
+                        change.consume()
+                        totalDrag += dragAmount
+                    },
+                    onDragEnd = {
+                        val dx = totalDrag.x
+                        val dy = totalDrag.y
+                        if (abs(dx) > abs(dy)) {
+                            if (abs(dx) > minSwipePx) {
+                                val dir = if (dx > 0) Direction.RIGHT else Direction.LEFT
+                                lastInput = System.currentTimeMillis() to dir
+                                scope.launch { webSocketManager.sendMessage(Message.Input(java.util.UUID.randomUUID().toString(), dir)) }
+                            }
+                        } else {
+                            if (abs(dy) > minSwipePx) {
+                                val dir = if (dy > 0) Direction.DOWN else Direction.UP
+                                lastInput = System.currentTimeMillis() to dir
+                                scope.launch { webSocketManager.sendMessage(Message.Input(java.util.UUID.randomUUID().toString(), dir)) }
+                            }
+                        }
+                    }
+                )
+            }
+    ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.fillMaxWidth().background(DarkGray).padding(horizontal = 16.dp, vertical = 8.dp),
@@ -548,198 +963,29 @@ fun StratagemModule(viewModel: StratagemViewModel, webSocketManager: WebSocketMa
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("STRATAGEM COMPUTER", color = Amber, style = Typography.titleLarge)
+                    Text("FREE INPUT", color = Amber, style = Typography.titleLarge)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).background(if (connectionState is WebSocketManager.ConnectionState.Connected) SuccessGreen else FailureRed))
                         Spacer(Modifier.width(8.dp))
-                        Text(if (connectionState is WebSocketManager.ConnectionState.Connected) "LINK ACTIVE" else "CONNECTION LOST", color = Color.Gray, style = Typography.labelSmall)
+                        Text("CTRL HELD", color = SuccessGreen, style = Typography.labelSmall)
                     }
                 }
-                // Feature 6: EXIT button
                 Button(
-                    onClick = onExit,
-                    colors = ButtonDefaults.buttonColors(containerColor = FailureRed),
+                    onClick = onBack,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray),
                     shape = MaterialTheme.shapes.extraSmall
                 ) {
-                    Text("EXIT", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("BACK", color = Amber, fontWeight = FontWeight.Bold)
                 }
             }
 
-            // Stratagem Grid (Non-scrollable, fits to screen, Static Positions)
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(4.dp)
-            ) {
-                // Adaptive columns based on full loadout count to keep grid FIXED
-                val columnCount = if (activeLoadout.size > 12) 3 else 2
-                val rowCount = (activeLoadout.size + columnCount - 1) / columnCount
-                
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    for (i in 0 until rowCount) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            for (j in 0 until columnCount) {
-                                val index = i * columnCount + j
-                                Box(modifier = Modifier.weight(1f)) {
-                                    if (index < activeLoadout.size) {
-                                        val stratagem = activeLoadout[index]
-                                        val cooldownEndTime = cooldowns[stratagem.id] ?: 0L
-                                        val timeLeftMs = cooldownEndTime - currentTime
-                                        val isOnCooldown = timeLeftMs > 0
-                                        
-                                        // Eagle specific logic for greying out and rearm
-                                        val isEagle = stratagem.category == "Eagle Strikes"
-                                        val currentUses = remainingUses[stratagem.id] ?: 0
-                                        val isOutOfUses = isEagle && stratagem.name != "Eagle Rearm" && currentUses == 0
-                                        
-                                        // Rearm is greyed out if NO eagles have been used
-                                        val noEaglesUsed = isEagle && stratagem.name == "Eagle Rearm" && run {
-                                            val eagleStrats = activeLoadout.filter { it.category == "Eagle Strikes" && it.name != "Eagle Rearm" }
-                                            eagleStrats.all { e -> (remainingUses[e.id] ?: 0) == (e.uses?.toIntOrNull() ?: 0) }
-                                        }
-
-                                        // Total greying out if out of uses or rearm unavailable
-                                        val isGloballyDisabled = isOutOfUses || noEaglesUsed || isRearming
-
-                                        // Calculate progress (0.0 to 1.0)
-                                        val totalCooldownSec = if (isRearming && isEagle) 120L 
-                                                             else if (isEagle && stratagem.name != "Eagle Rearm") 15L
-                                                             else stratagem.cooldown?.filter { it.isDigit() }?.toLongOrNull() ?: 1L
-                                        
-                                        val progress = if (isOnCooldown) (timeLeftMs.toFloat() / (totalCooldownSec * 1000f)) else 0f
-
-                                        StratagemRow(
-                                            stratagem = stratagem,
-                                            currentBuffer = buffer,
-                                            isOnCooldown = isOnCooldown || isGloballyDisabled,
-                                            cooldownSeconds = (timeLeftMs / 1000).toInt(),
-                                            cooldownProgress = progress,
-                                            isCompact = activeLoadout.size > 10,
-                                            usesLeft = if (isEagle && stratagem.name != "Eagle Rearm") currentUses else null
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun StratagemRow(
-    stratagem: Stratagem, 
-    currentBuffer: List<Direction>, 
-    isOnCooldown: Boolean = false,
-    cooldownSeconds: Int = 0,
-    cooldownProgress: Float = 0f,
-    isCompact: Boolean = false,
-    usesLeft: Int? = null
-) {
-    val isCandidate = !isOnCooldown && stratagem.sequence.take(currentBuffer.size) == currentBuffer
-    val isCompleted = !isOnCooldown && stratagem.sequence == currentBuffer
-    val backgroundColor = when {
-        isCompleted -> SuccessGreen.copy(alpha = 0.2f)
-        isOnCooldown -> Color.Black.copy(alpha = 0.4f)
-        isCandidate -> DarkGray.copy(alpha = 0.6f)
-        else -> Color.Transparent
-    }
-    // High opacity for active candidates OR items on cooldown (to show progress clearly)
-    val contentAlpha = if (isCandidate || isOnCooldown) 1f else 0.4f
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(backgroundColor)
-            .border(1.dp, if (isCandidate) Amber.copy(alpha = 0.5f) else Color.Transparent)
-    ) {
-        // Cooldown Progress Bar (Background fill)
-        if (isOnCooldown && cooldownProgress > 0) {
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .fillMaxWidth(cooldownProgress)
-                    .background(Amber.copy(alpha = 0.15f))
-                    .align(Alignment.CenterStart)
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(if (isCompact) 2.dp else 4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(stratagem.iconPath)
-                        .crossfade(true)
-                        .decoderFactory(coil.decode.SvgDecoder.Factory())
-                        .build(),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .aspectRatio(1f)
-                        .background(Amber.copy(alpha = 0.1f * contentAlpha))
-                        .border(1.dp, Amber.copy(alpha = 0.3f * contentAlpha)),
-                    contentScale = ContentScale.Fit,
-                    colorFilter = if (isOnCooldown || !isCandidate) ColorFilter.tint(Color.Gray) else null
-                )
-                
-                if (isOnCooldown && cooldownSeconds > 0) {
-                    Text(
-                        text = "${cooldownSeconds}S",
-                        color = Color.White,
-                        style = Typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = if (isCompact) 10.sp else 14.sp,
-                        modifier = Modifier
-                            .background(Color.Black.copy(alpha = 0.6f))
-                            .padding(horizontal = 2.dp)
-                    )
-                }
-
-                // Remaining uses indicator for Eagle stratagems
-                if (usesLeft != null) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .background(if (usesLeft > 0) MilitaryYellow else Color.DarkGray)
-                            .padding(horizontal = 4.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = "x$usesLeft",
-                            color = Color.Black,
-                            fontWeight = FontWeight.Black,
-                            fontSize = if (isCompact) 8.sp else 10.sp
-                        )
-                    }
-                }
-            }
-            
-            Spacer(Modifier.width(if (isCompact) 4.dp else 8.dp))
-            
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    stratagem.name.uppercase(), 
-                    color = if (isCandidate && !isOnCooldown) Amber else Color.Gray, 
-                    style = Typography.bodyMedium, 
-                    fontWeight = FontWeight.ExtraBold, 
-                    maxLines = 1,
-                    fontSize = if (isCompact) 9.sp else 12.sp
-                )
-                Row(modifier = Modifier.padding(top = 1.dp)) {
-                    stratagem.sequence.forEachIndexed { index, dir ->
-                        val isDirMatched = !isOnCooldown && index < currentBuffer.size && isCandidate
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("SWIPE ANYWHERE TO SEND ARROWS", color = Color.Gray, style = Typography.titleMedium)
+                    Spacer(modifier = Modifier.height(32.dp))
+                    
+                    val dir = lastInput?.second
+                    if (dir != null) {
                         val arrowIconPath = "file:///android_asset/a/Stratagem_Arrow_${dir.name.lowercase().replaceFirstChar { it.uppercase() }}.svg"
                         AsyncImage(
                             model = ImageRequest.Builder(LocalContext.current)
@@ -747,12 +993,12 @@ fun StratagemRow(
                                 .crossfade(true)
                                 .decoderFactory(coil.decode.SvgDecoder.Factory())
                                 .build(),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(if (isCompact) 14.dp else 20.dp)
-                                .padding(end = 1.dp),
-                            colorFilter = ColorFilter.tint(if (isDirMatched) Color.White else if (isCandidate && !isOnCooldown) Amber.copy(alpha = 0.4f) else Color.Gray.copy(alpha = 0.4f))
+                            contentDescription = dir.name,
+                            modifier = Modifier.size(120.dp),
+                            colorFilter = ColorFilter.tint(Amber.copy(alpha = flashAlpha))
                         )
+                    } else {
+                        Box(modifier = Modifier.size(120.dp))
                     }
                 }
             }
