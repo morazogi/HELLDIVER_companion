@@ -6,6 +6,11 @@ import android.os.Vibrator
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.helldivers2wrist_pad.model.Direction
+import com.example.helldivers2wrist_pad.advisor.DamageProfile
+import com.example.helldivers2wrist_pad.advisor.EnemyPart
+import com.example.helldivers2wrist_pad.advisor.SessionRecord
+import com.example.helldivers2wrist_pad.advisor.StratagemRoles
+import com.example.helldivers2wrist_pad.advisor.UsageTracker
 import com.example.helldivers2wrist_pad.model.Stratagem
 import com.example.helldivers2wrist_pad.network.Message
 import com.example.helldivers2wrist_pad.network.WebSocketManager
@@ -62,8 +67,81 @@ class StratagemViewModel @Inject constructor(
     private val _currentInputIndex = MutableStateFlow(0)
     val currentInputIndex: StateFlow<Int> = _currentInputIndex.asStateFlow()
 
+    // --- Advisor / damage / usage (phase 1) ---
+    private val _roles = MutableStateFlow<List<StratagemRoles>>(emptyList())
+    val roles: StateFlow<List<StratagemRoles>> = _roles.asStateFlow()
+
+    private val _damageProfiles = MutableStateFlow<List<DamageProfile>>(emptyList())
+    val damageProfiles: StateFlow<List<DamageProfile>> = _damageProfiles.asStateFlow()
+
+    private val _enemyParts = MutableStateFlow<List<EnemyPart>>(emptyList())
+    val enemyParts: StateFlow<List<EnemyPart>> = _enemyParts.asStateFlow()
+
+    /** stratagem id -> times successfully called in this mission */
+    private val _sessionUses = MutableStateFlow<Map<String, Int>>(emptyMap())
+    val sessionUses: StateFlow<Map<String, Int>> = _sessionUses.asStateFlow()
+
+    private val _sessionHistory = MutableStateFlow<List<SessionRecord>>(emptyList())
+    val sessionHistory: StateFlow<List<SessionRecord>> = _sessionHistory.asStateFlow()
+
+    private var sessionStartedAtMs: Long = 0L
+
     init {
         loadStratagems()
+        loadAdvisorData()
+        loadSessionHistory()
+    }
+
+    private fun loadAdvisorData() {
+        fun <T> readAsset(name: String, decode: (String) -> List<T>): List<T> = try {
+            decode(context.assets.open(name).bufferedReader().use { it.readText() })
+        } catch (e: Exception) {
+            android.util.Log.e("StratagemViewModel", "Error loading $name: ${e.message}")
+            emptyList()
+        }
+        _roles.value = readAsset("stratagem_roles.json") { json.decodeFromString(it) }
+        _damageProfiles.value = readAsset("damage_profiles.json") { json.decodeFromString(it) }
+        _enemyParts.value = readAsset("enemy_parts.json") { json.decodeFromString(it) }
+    }
+
+    private val historyFile get() = java.io.File(context.filesDir, "session_history.json")
+
+    private fun loadSessionHistory() {
+        try {
+            if (historyFile.exists()) {
+                _sessionHistory.value = json.decodeFromString(historyFile.readText())
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("StratagemViewModel", "Error loading session history: ${e.message}")
+        }
+    }
+
+    private fun persistSessionHistory() {
+        try {
+            historyFile.writeText(json.encodeToString(
+                kotlinx.serialization.builtins.ListSerializer(SessionRecord.serializer()),
+                _sessionHistory.value,
+            ))
+        } catch (e: Exception) {
+            android.util.Log.e("StratagemViewModel", "Error saving session history: ${e.message}")
+        }
+    }
+
+    /** Archive the current mission into history and reset counters. */
+    fun endSession() {
+        if (sessionStartedAtMs == 0L) return
+        val record = SessionRecord(
+            startedAtEpochMs = sessionStartedAtMs,
+            endedAtEpochMs = System.currentTimeMillis(),
+            uses = _sessionUses.value,
+            loadoutIds = _candidates.value.mapNotNull { it.id },
+        )
+        if (record.totalUses > 0 || record.loadoutIds.isNotEmpty()) {
+            _sessionHistory.value = listOf(record) + _sessionHistory.value
+            persistSessionHistory()
+        }
+        sessionStartedAtMs = 0L
+        _sessionUses.value = emptyMap()
     }
 
     private fun loadStratagems() {
@@ -156,6 +234,8 @@ class StratagemViewModel @Inject constructor(
 
         _remainingUses.value = initialUses
         _candidates.value = selected
+        _sessionUses.value = emptyMap()
+        sessionStartedAtMs = System.currentTimeMillis()
         _inputBuffer.value = emptyList()
         _isRearming.value = false
     }
@@ -216,6 +296,7 @@ class StratagemViewModel @Inject constructor(
             vibrateSuccess()
             
             if (match != null) {
+                match.id?.let { _sessionUses.value = UsageTracker.recordUse(_sessionUses.value, it) }
                 if (match.name == "Eagle Rearm") {
                     triggerRearm()
                 } else {

@@ -87,6 +87,8 @@ class MainActivity : ComponentActivity() {
 fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemViewModel = hiltViewModel()) {
     val connectionState by webSocketManager.connectionState.collectAsState()
     var currentScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
+    var damageStratagemId by remember { mutableStateOf<String?>(null) }
+    var damageReturnScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -121,6 +123,12 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                 )
                 Screen.LOADOUT_SELECT -> LoadoutSelectionScreen(
                     viewModel = viewModel,
+                    onAdvisor = { currentScreen = Screen.ADVISOR },
+                    onDamage = { id ->
+                        damageStratagemId = id
+                        damageReturnScreen = Screen.LOADOUT_SELECT
+                        currentScreen = Screen.DAMAGE
+                    },
                     onStart = {
                         currentScreen = Screen.MAIN
                     },
@@ -131,6 +139,7 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                 Screen.STRATAGEM_MODULE -> StratagemModule(
                     viewModel = viewModel,
                     webSocketManager = webSocketManager,
+                    onDebrief = { currentScreen = Screen.DEBRIEF },
                     onExit = {
                         currentScreen = Screen.MAIN
                     },
@@ -166,6 +175,19 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                         }
                     }
                 )
+                Screen.DEBRIEF -> SessionSummaryScreen(
+                    viewModel = viewModel,
+                    onBack = { currentScreen = Screen.STRATAGEM_MODULE }
+                )
+                Screen.ADVISOR -> LoadoutAdvisorScreen(
+                    viewModel = viewModel,
+                    onBack = { currentScreen = Screen.LOADOUT_SELECT }
+                )
+                Screen.DAMAGE -> DamageDetailScreen(
+                    viewModel = viewModel,
+                    stratagemId = damageStratagemId ?: "",
+                    onBack = { currentScreen = damageReturnScreen }
+                )
                 Screen.FREE_INPUT -> FreeInputScreen(
                     webSocketManager = webSocketManager,
                     onBack = {
@@ -180,7 +202,7 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
     }
 }
 
-enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE, STRATAGEM_INPUT, FREE_INPUT }
+enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE, STRATAGEM_INPUT, FREE_INPUT, DEBRIEF, ADVISOR, DAMAGE }
 enum class Module { STRATAGEMS, MAP, SYSTEMS }
 
 @Composable
@@ -285,7 +307,7 @@ fun RowScope.Panel(title: String, modifier: Modifier, isPlaceholder: Boolean = f
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LoadoutSelectionScreen(viewModel: StratagemViewModel, onStart: () -> Unit, onBack: () -> Unit) {
+fun LoadoutSelectionScreen(viewModel: StratagemViewModel, onStart: () -> Unit, onBack: () -> Unit, onAdvisor: () -> Unit = {}, onDamage: (String) -> Unit = {}) {
     val allStratagems by viewModel.allStratagems.collectAsState()
     val selectedIds by viewModel.selectedIds.collectAsState()
     var hoveredStratagem by remember { mutableStateOf<Stratagem?>(null) }
@@ -309,6 +331,7 @@ fun LoadoutSelectionScreen(viewModel: StratagemViewModel, onStart: () -> Unit, o
             ) {
                 Text("MISSION LOADOUT (${selectedIds.size}/20)", color = Amber, style = Typography.titleLarge)
                 Row {
+                    TextButton(onClick = onAdvisor) { Text("ADVISOR", color = MilitaryYellow) }
                     TextButton(onClick = onBack) { Text("CANCEL", color = Color.Gray) }
                     Spacer(Modifier.width(8.dp))
                     Button(
@@ -469,6 +492,15 @@ fun LoadoutSelectionScreen(viewModel: StratagemViewModel, onStart: () -> Unit, o
                         }
 
                         // Armor Penetration
+                        Spacer(Modifier.height(16.dp))
+                        Button(
+                            onClick = { info.id?.let(onDamage) },
+                            colors = ButtonDefaults.buttonColors(containerColor = Amber),
+                            shape = MaterialTheme.shapes.extraSmall
+                        ) {
+                            Text("DAMAGE + BREAKPOINTS", color = NearBlack, fontWeight = FontWeight.Bold)
+                        }
+
                         if (!info.armorPenetration.isNullOrEmpty()) {
                             Spacer(Modifier.height(16.dp))
                             Text("ARMOR PENETRATION", color = Color.Gray, style = Typography.labelSmall)
@@ -509,6 +541,7 @@ fun InfoStat(label: String, value: String) {
 fun StratagemModule(
     viewModel: StratagemViewModel,
     webSocketManager: WebSocketManager,
+    onDebrief: () -> Unit = {},
     onExit: () -> Unit,
     onFreeInput: () -> Unit,
     onStratagemSelect: (Stratagem) -> Unit
@@ -518,6 +551,7 @@ fun StratagemModule(
     val cooldowns by viewModel.cooldowns.collectAsState()
     val remainingUses by viewModel.remainingUses.collectAsState()
     val isRearming by viewModel.isRearming.collectAsState()
+    val sessionUses by viewModel.sessionUses.collectAsState()
     val connectionState by webSocketManager.connectionState.collectAsState()
     
     // Pulse for real-time timer updates
@@ -551,6 +585,13 @@ fun StratagemModule(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onDebrief,
+                    colors = ButtonDefaults.buttonColors(containerColor = DarkGray),
+                    shape = MaterialTheme.shapes.extraSmall
+                ) {
+                    Text("DEBRIEF", color = Amber, fontWeight = FontWeight.Bold)
+                }
                 Button(
                     onClick = onFreeInput,
                     colors = ButtonDefaults.buttonColors(containerColor = MilitaryYellow),
@@ -639,6 +680,7 @@ fun StratagemModule(
                                         cooldownSeconds = if (isOnCooldown) (timeLeftMs / 1000).toInt() else 0,
                                         cooldownProgress = progress,
                                         usesLeft = if (isEagle && stratagem.name != "Eagle Rearm") currentUses else null,
+                                        sessionUseCount = sessionUses[stratagem.id] ?: 0,
                                         onClick = { if (!isDisabled) onStratagemSelect(stratagem) }
                                     )
                                 }
@@ -659,13 +701,21 @@ fun StratagemTile(
     cooldownSeconds: Int,
     cooldownProgress: Float,
     usesLeft: Int?,
+    sessionUseCount: Int = 0,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .aspectRatio(1f)
             .background(if (isOnCooldown) Color.Black.copy(alpha = 0.4f) else DarkGray.copy(alpha = 0.4f))
-            .border(1.dp, if (isOnCooldown) Color.Transparent else Amber.copy(alpha = 0.3f))
+            .border(
+                if (sessionUseCount == 0 && !isOnCooldown) 2.dp else 1.dp,
+                when {
+                    isOnCooldown -> Color.Transparent
+                    sessionUseCount == 0 -> MilitaryYellow // not used yet this mission
+                    else -> Amber.copy(alpha = 0.3f)
+                }
+            )
             .clickable(enabled = !isOnCooldown, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -707,6 +757,21 @@ fun StratagemTile(
                 modifier = Modifier
                     .background(Color.Black.copy(alpha = 0.4f))
                     .padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+        }
+
+        // Session use count (Bottom Left); "NEW" until first called in
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .background(if (sessionUseCount == 0) MilitaryYellow.copy(alpha = 0.9f) else Color.Black.copy(alpha = 0.6f))
+                .padding(horizontal = 6.dp, vertical = 2.dp)
+        ) {
+            Text(
+                text = if (sessionUseCount == 0) "UNUSED" else "USED x$sessionUseCount",
+                color = if (sessionUseCount == 0) Color.Black else Amber,
+                fontWeight = FontWeight.Black,
+                fontSize = 11.sp
             )
         }
 
