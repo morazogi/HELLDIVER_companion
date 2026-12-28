@@ -1,0 +1,584 @@
+{
+ "_comment": "profile id -> candidate weapon keys in Module:Decodedata-Attacks/data.json 'weapon' section. null = no direct-damage weapon entry expected (utility/objective); importer reports these as unmapped, never guesses. Candidates not yet verified against a full module download are resolved/reported by tools/import_wiki_data.py.",
+ "a/flam_40_flame_sentry": {
+  "name": "A/FLAM-40 Flame Sentry",
+  "wiki_weapons": [
+   "A/FLAM-40 Flame Sentry"
+  ]
+ },
+ "a/las_98_laser_sentry": {
+  "name": "A/LAS-98 Laser Sentry",
+  "wiki_weapons": [
+   "A/LAS-98 Laser Sentry"
+  ]
+ },
+ "a/tx_11_gas_mortar_sentry": {
+  "name": "A/TX-11 Gas Mortar Sentry",
+  "wiki_weapons": [
+   "A/TX-11 Gas Mortar Sentry",
+   "A/GM-17 Gas Mortar Sentry"
+  ]
+ },
+ "airburst_rocket_launcher": {
+  "name": "Airburst Rocket Launcher",
+  "wiki_weapons": [
+   "RL-77 Airburst Rocket Launcher"
+  ]
+ },
+ "anti_materiel_rifle": {
+  "name": "Anti-Materiel Rifle",
+  "wiki_weapons": [
+   "APW-1 Anti-Materiel Rifle"
+  ]
+ },
+ "anti_personnel_minefield": {
+  "name": "Anti-Personnel Minefield",
+  "wiki_weapons": [
+   "MD-6 Anti-Personnel Minefield"
+  ]
+ },
+ "arc_3_arc_thrower": {
+  "name": "ARC-3 Arc Thrower",
+  "wiki_weapons": [
+   "ARC-3 Arc Thrower"
+  ]
+ },
+ "autocannon": {
+  "name": "Autocannon",
+  "wiki_weapons": [
+   "AC-8 Autocannon"
+  ]
+ },
+ "autocannon_sentry": {
+  "name": "Autocannon Sentry",
+  "wiki_weapons": [
+   "A/AC-8 Autocannon Sentry"
+  ]
+ },
+ "ax/arc_3_guard_dog_k_9": {
+  "name": "AX/ARC-3 Guard Dog K-9",
+  "wiki_weapons": [
+   "AX/ARC-3 Guard Dog K-9"
+  ]
+ },
+ "ax/flam_75_guard_dog_hot_dog": {
+  "name": "AX/FLAM-75 Guard Dog Hot Dog",
+  "wiki_weapons": [
+   "AX/FLAM-75 Guard Dog Hot Dog"
+  ]
+ },
+ "ax/tx_13_guard_dog_dog_breath": {
+  "name": "AX/TX-13 Guard Dog Dog Breath",
+  "wiki_weapons": [
+   "AX/TX-13 Guard Dog Dog Breath",
+   "Guard Dog Dog Breath"
+  ]
+ },
+ "b/flam_80_cremator": {
+  "name": "B/FLAM-80 Cremator",
+  "wiki_weapons": [
+   "B/FLAM-80 Cremator"
+  ]
+ },
+ "b/md_c4_pack": {
+  "name": "B/MD C4 Pack",
+  "wiki_weapons": [
+   "B/MD C4 Pack"
+  ]
+ },
+ "ballistic_shield_backpack": {
+  "name": "Ballistic Shield Backpack",
+  "wiki_weapons": null
+ },
+ "commando": {
+  "name": "Commando",
+  "wiki_weapons": [
+   "MLS-4X Commando"
+  ]
+ },
+ "cqc_1_one_true_flag": {
+  "name": "CQC-1 One True Flag",
+  "wiki_weapons": [
+   "CQC-1 One True Flag"
+  ]
+ },
+ "cqc_20_breaching_hammer": {
+  "name": "CQC-20 Breaching Hammer",
+  "wiki_weapons": [
+   "CQC-20 Breaching Hammer"
+  ]
+ },
+ "cqc_9_defoliation_tool": {
+  "name": "CQC-9 Defoliation Tool",
+  "wiki_weapons": [
+   "CQC-9 Defoliation Tool"
+  ]
+ },
+ "e/at_12_anti_tank_emplacement": {
+  "name": "E/AT-12 Anti-Tank Emplacement",
+  "wiki_weapons": [
+   "E/AT-12 Anti-Tank Emplacement"
+  ]
+ },
+ "e/gl_21_grenadier_battlement": {
+  "name": "E/GL-21 Grenadier Battlement",
+  "wiki_weapons": [
+   "E/GL-21 Grenadier Battlement"
+  ]
+ },
+ "eagle_110mm_rocket_pods": {
+  "name": "Eagle 110mm Rocket Pods",
+  "wiki_weapons": [
+   "Eagle 110mm Rocket Pods"
+  ]
+ },
+ "eagle_500kg_bomb": {
+  "name": "Eagle 500kg Bomb",
+  "wiki_weapons": [
+   "Eagle 500kg Bomb"
+  ]
+ },
+ "eagle_airstrike": {
+  "name": "Eagle Airstrike",
+  "wiki_weapons": [
+   "Eagle Airstrike"
+  ]
+ },
+ "eagle_cluster_bomb": {
+  "name": "Eagle Cluster Bomb",
+  "wiki_weapons": [
+   "Eagle Cluster Bomb"
+  ]
+ },
+ "eagle_napalm_airstrike": {
+  "name": "Eagle Napalm Airstrike",
+  "wiki_weapons": [
+   "Eagle Napalm Airstrike"
+  ]
+ },
+ "eagle_rearm": {
+  "name": "Eagle Rearm",
+  "wiki_weapons": null
+ },
+ "eagle_smoke_strike": {
+  "name": "Eagle Smoke Strike",
+  "wiki_weapons": [
+   "Eagle Smoke Strike"
+  ]
+ },
+ "eagle_strafing_run": {
+  "name": "Eagle Strafing Run",
+  "wiki_weapons": [
+   "Eagle Strafing Run"
+  ]
+ },
+ "eat_411_leveller": {
+  "name": "EAT-411 Leveller",
+  "wiki_weapons": [
+   "EAT-411 Leveller"
+  ]
+ },
+ "eat_700_expendable_napalm": {
+  "name": "EAT-700 Expendable Napalm",
+  "wiki_weapons": [
+   "EAT-700 Expendable Napalm"
+  ]
+ },
+ "emancipator_exosuit": {
+  "name": "Emancipator Exosuit",
+  "wiki_weapons": [
+   "EXO-49 Emancipator Exosuit"
+  ]
+ },
+ "ems_mortar_sentry": {
+  "name": "EMS Mortar Sentry",
+  "wiki_weapons": [
+   "A/M-23 EMS Mortar Sentry"
+  ]
+ },
+ "exo_51_lumberer_exosuit": {
+  "name": "EXO-51 Lumberer Exosuit",
+  "wiki_weapons": [
+   "EXO-51 Lumberer Exosuit"
+  ]
+ },
+ "exo_55_breakthrough_exosuit": {
+  "name": "EXO-55 Breakthrough Exosuit",
+  "wiki_weapons": [
+   "EXO-55 Breakthrough Exosuit"
+  ]
+ },
+ "expendable_anti_tank": {
+  "name": "Expendable Anti-Tank",
+  "wiki_weapons": [
+   "EAT-17 Expendable Anti-Tank"
+  ]
+ },
+ "flamethrower": {
+  "name": "Flamethrower",
+  "wiki_weapons": [
+   "FLAM-40 Flamethrower"
+  ]
+ },
+ "gatling_sentry": {
+  "name": "Gatling Sentry",
+  "wiki_weapons": [
+   "A/G-16 Gatling Sentry"
+  ]
+ },
+ "gl_21_grenade_launcher": {
+  "name": "GL-21 Grenade Launcher",
+  "wiki_weapons": [
+   "GL-21 Grenade Launcher"
+  ]
+ },
+ "gl_28_belt_fed_grenade_launcher": {
+  "name": "GL-28 Belt-Fed Grenade Launcher",
+  "wiki_weapons": [
+   "GL-28 Belt-Fed Grenade Launcher"
+  ]
+ },
+ "gl_52_de_escalator": {
+  "name": "GL-52 De-Escalator",
+  "wiki_weapons": [
+   "GL-52 De-Escalator"
+  ]
+ },
+ "guard_dog": {
+  "name": "Guard Dog",
+  "wiki_weapons": [
+   "AX/AR-23 Guard Dog",
+   "Guard Dog"
+  ]
+ },
+ "guard_dog_rover": {
+  "name": "Guard Dog Rover",
+  "wiki_weapons": [
+   "AX/LAS-5 Guard Dog Rover",
+   "Guard Dog Rover"
+  ]
+ },
+ "heavy_machine_gun": {
+  "name": "Heavy Machine Gun",
+  "wiki_weapons": [
+   "MG-206 Heavy Machine Gun"
+  ]
+ },
+ "hellbomb": {
+  "name": "Hellbomb",
+  "wiki_weapons": [
+   "Hellbomb"
+  ]
+ },
+ "hmg_emplacement": {
+  "name": "HMG Emplacement",
+  "wiki_weapons": [
+   "E/MG-101 HMG Emplacement",
+   "HMG Emplacement"
+  ]
+ },
+ "incendiary_minefield": {
+  "name": "Incendiary Minefield",
+  "wiki_weapons": [
+   "MD-I4 Incendiary Mines"
+  ]
+ },
+ "jump_pack": {
+  "name": "Jump Pack",
+  "wiki_weapons": null
+ },
+ "las_98_laser_cannon": {
+  "name": "LAS-98 Laser Cannon",
+  "wiki_weapons": [
+   "LAS-98 Laser Cannon"
+  ]
+ },
+ "las_99_quasar_cannon": {
+  "name": "LAS-99 Quasar Cannon",
+  "wiki_weapons": [
+   "LAS-99 Quasar Cannon"
+  ]
+ },
+ "lift_182_warp_pack": {
+  "name": "LIFT-182 Warp Pack",
+  "wiki_weapons": [
+   "LIFT-182 Warp Pack"
+  ]
+ },
+ "lift_860_hover_pack": {
+  "name": "LIFT-860 Hover Pack",
+  "wiki_weapons": null
+ },
+ "m_1000_maxigun": {
+  "name": "M-1000 Maxigun",
+  "wiki_weapons": [
+   "M-1000 Maxigun"
+  ]
+ },
+ "m_102_fast_recon_vehicle": {
+  "name": "M-102 Fast Recon Vehicle",
+  "wiki_weapons": [
+   "M-102 Fast Recon Vehicle"
+  ]
+ },
+ "m_103_supply_frv": {
+  "name": "M-103 Supply FRV",
+  "wiki_weapons": null
+ },
+ "m_104_incinerator_frv": {
+  "name": "M-104 Incinerator FRV",
+  "wiki_weapons": [
+   "M-104 Incinerator FRV"
+  ]
+ },
+ "machine_gun": {
+  "name": "Machine Gun",
+  "wiki_weapons": [
+   "MG-43 Machine Gun"
+  ]
+ },
+ "machine_gun_sentry": {
+  "name": "Machine Gun Sentry",
+  "wiki_weapons": [
+   "A/MG-43 Machine Gun Sentry"
+  ]
+ },
+ "md_17_anti_tank_mines": {
+  "name": "MD-17 Anti-Tank Mines",
+  "wiki_weapons": [
+   "MD-17 Anti-Tank Mines"
+  ]
+ },
+ "md_8_gas_mines": {
+  "name": "MD-8 Gas Mines",
+  "wiki_weapons": [
+   "MD-8 Gas Mines"
+  ]
+ },
+ "mgx_42_bullet_storm": {
+  "name": "MGX-42 Bullet Storm",
+  "wiki_weapons": [
+   "MGX-42 Bullet Storm"
+  ]
+ },
+ "mortar_sentry": {
+  "name": "Mortar Sentry",
+  "wiki_weapons": [
+   "A/M-12 Mortar Sentry"
+  ]
+ },
+ "ms_11_solo_silo": {
+  "name": "MS-11 Solo Silo",
+  "wiki_weapons": [
+   "MS-11 Solo Silo"
+  ]
+ },
+ "orbital_120mm_he_barrage": {
+  "name": "Orbital 120mm HE Barrage",
+  "wiki_weapons": [
+   "Orbital 120mm HE Barrage"
+  ]
+ },
+ "orbital_380mm_he_barrage": {
+  "name": "Orbital 380mm HE Barrage",
+  "wiki_weapons": [
+   "Orbital 380mm HE Barrage"
+  ]
+ },
+ "orbital_airburst_strike": {
+  "name": "Orbital Airburst Strike",
+  "wiki_weapons": [
+   "Orbital Airburst Strike"
+  ]
+ },
+ "orbital_ems_strike": {
+  "name": "Orbital EMS Strike",
+  "wiki_weapons": [
+   "Orbital EMS Strike"
+  ]
+ },
+ "orbital_gas_strike": {
+  "name": "Orbital Gas Strike",
+  "wiki_weapons": [
+   "Orbital Gas Strike"
+  ]
+ },
+ "orbital_gatling_barrage": {
+  "name": "Orbital Gatling Barrage",
+  "wiki_weapons": [
+   "Orbital Gatling Barrage"
+  ]
+ },
+ "orbital_laser": {
+  "name": "Orbital Laser",
+  "wiki_weapons": [
+   "Orbital Laser"
+  ]
+ },
+ "orbital_napalm_barrage": {
+  "name": "Orbital Napalm Barrage",
+  "wiki_weapons": [
+   "Orbital Napalm Barrage"
+  ]
+ },
+ "orbital_precision_strike": {
+  "name": "Orbital Precision Strike",
+  "wiki_weapons": [
+   "Orbital Precision Strike"
+  ]
+ },
+ "orbital_railcannon_strike": {
+  "name": "Orbital Railcannon Strike",
+  "wiki_weapons": [
+   "Orbital Railcannon Strike"
+  ]
+ },
+ "orbital_smoke_strike": {
+  "name": "Orbital Smoke Strike",
+  "wiki_weapons": [
+   "Orbital Smoke Strike"
+  ]
+ },
+ "orbital_walking_barrage": {
+  "name": "Orbital Walking Barrage",
+  "wiki_weapons": [
+   "Orbital Walking Barrage"
+  ]
+ },
+ "patriot_exosuit": {
+  "name": "Patriot Exosuit",
+  "wiki_weapons": [
+   "EXO-45 Patriot Exosuit"
+  ]
+ },
+ "plas_45_epoch": {
+  "name": "PLAS-45 Epoch",
+  "wiki_weapons": [
+   "PLAS-45 Epoch"
+  ]
+ },
+ "portable_hellbomb": {
+  "name": "Portable Hellbomb",
+  "wiki_weapons": [
+   "B-100 Portable Hellbomb"
+  ]
+ },
+ "prospecting_drill": {
+  "name": "Prospecting Drill",
+  "wiki_weapons": null
+ },
+ "railgun": {
+  "name": "Railgun",
+  "wiki_weapons": [
+   "RS-422 Railgun"
+  ]
+ },
+ "recoilless_rifle": {
+  "name": "Recoilless Rifle",
+  "wiki_weapons": [
+   "GR-8 Recoilless Rifle"
+  ]
+ },
+ "reinforce": {
+  "name": "Reinforce",
+  "wiki_weapons": [
+   "Reinforce"
+  ]
+ },
+ "resupply": {
+  "name": "Resupply",
+  "wiki_weapons": [
+   "Resupply"
+  ]
+ },
+ "rocket_sentry": {
+  "name": "Rocket Sentry",
+  "wiki_weapons": [
+   "A/MLS-4X Rocket Sentry"
+  ]
+ },
+ "s_11_speargun": {
+  "name": "S-11 Speargun",
+  "wiki_weapons": [
+   "S-11 Speargun"
+  ]
+ },
+ "seaf_artillery": {
+  "name": "SEAF Artillery",
+  "wiki_weapons": [
+   "SEAF Artillery"
+  ]
+ },
+ "seismic_probe": {
+  "name": "Seismic Probe",
+  "wiki_weapons": null
+ },
+ "sh_51_directional_shield": {
+  "name": "SH-51 Directional Shield",
+  "wiki_weapons": null
+ },
+ "shield_generator_pack": {
+  "name": "Shield Generator Pack",
+  "wiki_weapons": null
+ },
+ "shield_generator_relay": {
+  "name": "Shield Generator Relay",
+  "wiki_weapons": null
+ },
+ "sos_beacon": {
+  "name": "SOS Beacon",
+  "wiki_weapons": null
+ },
+ "spear": {
+  "name": "Spear",
+  "wiki_weapons": [
+   "FAF-14 Spear"
+  ]
+ },
+ "sssd_delivery": {
+  "name": "SSSD Delivery",
+  "wiki_weapons": null
+ },
+ "sta_x3_w.a.s.p._launcher": {
+  "name": "StA-X3 W.A.S.P. Launcher",
+  "wiki_weapons": [
+   "StA-X3 W.A.S.P. Launcher"
+  ]
+ },
+ "stalwart": {
+  "name": "Stalwart",
+  "wiki_weapons": [
+   "M-105 Stalwart"
+  ]
+ },
+ "super_earth_flag": {
+  "name": "Super Earth Flag",
+  "wiki_weapons": null
+ },
+ "supply_pack": {
+  "name": "Supply Pack",
+  "wiki_weapons": null
+ },
+ "td_220_bastion_(bastion_tank)": {
+  "name": "TD-220 Bastion (Bastion Tank)",
+  "wiki_weapons": [
+   "TD-220 Bastion"
+  ]
+ },
+ "tesla_tower": {
+  "name": "Tesla Tower",
+  "wiki_weapons": [
+   "A/ARC-3 Tesla Tower"
+  ]
+ },
+ "tx_41_sterilizer": {
+  "name": "TX-41 Sterilizer",
+  "wiki_weapons": [
+   "TX-41 Sterilizer"
+  ]
+ },
+ "upload_data": {
+  "name": "Upload Data",
+  "wiki_weapons": null
+ }
+}

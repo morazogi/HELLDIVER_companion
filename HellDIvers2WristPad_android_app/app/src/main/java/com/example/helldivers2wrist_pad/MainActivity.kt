@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,10 +39,13 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.helldivers2wrist_pad.advisor.MissionIntel
+import com.example.helldivers2wrist_pad.advisor.StratagemState
 import com.example.helldivers2wrist_pad.model.Direction
 import com.example.helldivers2wrist_pad.model.Stratagem
 import com.example.helldivers2wrist_pad.network.Message
 import com.example.helldivers2wrist_pad.network.WebSocketManager
+import com.example.helldivers2wrist_pad.ui.FeedbackBannerHost
 import com.example.helldivers2wrist_pad.ui.theme.*
 import com.example.helldivers2wrist_pad.viewmodel.StratagemViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -91,8 +95,10 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
     var damageReturnScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val feedbackEvents by viewModel.feedbackEvents.collectAsState()
 
     Surface(modifier = Modifier.fillMaxSize(), color = NearBlack) {
+        Box(modifier = Modifier.fillMaxSize()) {
         if (connectionState is WebSocketManager.ConnectionState.Disconnected || connectionState is WebSocketManager.ConnectionState.Failed) {
             ConnectionScreen(webSocketManager)
             // Reset to loadout select for next connection
@@ -198,6 +204,16 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                     }
                 )
             }
+        }
+
+        // Live feedback banners above every screen. Non-blocking: only each
+        // banner's close button takes touches, everything else passes
+        // through to the screen underneath.
+        FeedbackBannerHost(
+            events = feedbackEvents,
+            onDismiss = { viewModel.dismissFeedback(it) },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
         }
     }
 }
@@ -552,6 +568,7 @@ fun StratagemModule(
     val remainingUses by viewModel.remainingUses.collectAsState()
     val isRearming by viewModel.isRearming.collectAsState()
     val sessionUses by viewModel.sessionUses.collectAsState()
+    val hapticsEnabled by viewModel.hapticsEnabled.collectAsState()
     val connectionState by webSocketManager.connectionState.collectAsState()
     
     // Pulse for real-time timer updates
@@ -584,7 +601,15 @@ fun StratagemModule(
                     Text(if (connectionState is WebSocketManager.ConnectionState.Connected) "LINK ACTIVE" else "CONNECTION LOST", color = Color.Gray, style = Typography.labelSmall)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                // Haptics on/off, reachable mid-mission without leaving the grid.
+                TextButton(onClick = { viewModel.setHapticsEnabled(!hapticsEnabled) }) {
+                    Text(
+                        text = if (hapticsEnabled) "VIBRATE: ON" else "VIBRATE: OFF",
+                        color = if (hapticsEnabled) SuccessGreen else Color.Gray,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
                 Button(
                     onClick = onDebrief,
                     colors = ButtonDefaults.buttonColors(containerColor = DarkGray),
@@ -607,6 +632,50 @@ fun StratagemModule(
                     Text("EXIT", color = Color.White, fontWeight = FontWeight.Bold)
                 }
             }
+        }
+
+        // Live mission intel strip: ready now / next ready / unused, from
+        // the pure MissionIntel logic over the same state the tiles use.
+        if (activeLoadout.isNotEmpty()) {
+            val intel = MissionIntel.analyze(
+                states = activeLoadout.map { stratagem ->
+                    val isEagle = stratagem.category == "Eagle Strikes"
+                    StratagemState(
+                        id = stratagem.id ?: stratagem.name,
+                        name = stratagem.name,
+                        readyAtMs = stratagem.id?.let { cooldowns[it] },
+                        usesLeft = if (isEagle && stratagem.name != "Eagle Rearm") {
+                            stratagem.id?.let { remainingUses[it] }
+                        } else null,
+                        timesUsed = stratagem.id?.let { sessionUses[it] } ?: 0,
+                        isEagle = isEagle,
+                    )
+                },
+                nowMs = currentTime,
+                missionElapsedMs = null,
+            )
+            val intelText = buildString {
+                append("READY NOW: ")
+                append(
+                    if (intel.readyNow.isEmpty()) "none"
+                    else intel.readyNow.joinToString(", ") { it.name }
+                )
+                intel.nextReady?.let {
+                    append("  |  NEXT: ${it.name} in ${intel.nextReadyInSec ?: 0}s")
+                }
+                if (intel.unusedIds.isNotEmpty()) {
+                    append("  |  UNUSED: ${intel.unusedIds.size}")
+                }
+            }
+            Text(
+                text = intelText,
+                color = Amber,
+                style = Typography.labelMedium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(DarkGray)
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
         }
 
         // Stratagem Icon Grid (clickable tiles, no swipe input here)
@@ -676,10 +745,13 @@ fun StratagemModule(
 
                                     StratagemTile(
                                         stratagem = stratagem,
-                                        isOnCooldown = isDisabled,
+                                        isDisabled = isDisabled,
+                                        isCoolingDown = isOnCooldown,
                                         cooldownSeconds = if (isOnCooldown) (timeLeftMs / 1000).toInt() else 0,
                                         cooldownProgress = progress,
                                         usesLeft = if (isEagle && stratagem.name != "Eagle Rearm") currentUses else null,
+                                        isDepleted = isOutOfUses && !isRearming,
+                                        isRearming = isRearming && isEagle,
                                         sessionUseCount = sessionUses[stratagem.id] ?: 0,
                                         onClick = { if (!isDisabled) onStratagemSelect(stratagem) }
                                     )
@@ -697,40 +769,90 @@ fun StratagemModule(
 @Composable
 fun StratagemTile(
     stratagem: Stratagem,
-    isOnCooldown: Boolean,
+    isDisabled: Boolean,
+    isCoolingDown: Boolean,
     cooldownSeconds: Int,
+    /** Fraction of the cooldown still remaining, 1f -> 0f. */
     cooldownProgress: Float,
     usesLeft: Int?,
+    isDepleted: Boolean = false,
+    isRearming: Boolean = false,
     sessionUseCount: Int = 0,
     onClick: () -> Unit
 ) {
+    // READY pulse: highlight briefly on the disabled -> enabled transition
+    // (cooldown finished / rearm done), never on first composition.
+    var wasDisabled by remember(stratagem.id) { mutableStateOf(isDisabled) }
+    var readyPulse by remember(stratagem.id) { mutableStateOf(false) }
+    LaunchedEffect(isDisabled) {
+        if (wasDisabled && !isDisabled) readyPulse = true
+        wasDisabled = isDisabled
+    }
+    LaunchedEffect(readyPulse) {
+        if (readyPulse) {
+            kotlinx.coroutines.delay(1600)
+            readyPulse = false
+        }
+    }
+    val showReady = readyPulse && !isDisabled
+
+    // Session counter pop: badge flashes and grows for a moment on each use.
+    var previousCount by remember(stratagem.id) { mutableStateOf(sessionUseCount) }
+    var countHighlight by remember(stratagem.id) { mutableStateOf(false) }
+    LaunchedEffect(sessionUseCount) {
+        if (sessionUseCount > previousCount) countHighlight = true
+        previousCount = sessionUseCount
+    }
+    LaunchedEffect(countHighlight) {
+        if (countHighlight) {
+            kotlinx.coroutines.delay(900)
+            countHighlight = false
+        }
+    }
+    val countFontSize by animateFloatAsState(
+        targetValue = if (countHighlight) 15f else 11f,
+        animationSpec = tween(durationMillis = 150),
+        label = "useCountSize"
+    )
+
+    val isLastUse = usesLeft == 1
+    val elapsedFraction = (1f - cooldownProgress).coerceIn(0f, 1f)
+
     Box(
         modifier = Modifier
             .aspectRatio(1f)
-            .background(if (isOnCooldown) Color.Black.copy(alpha = 0.4f) else DarkGray.copy(alpha = 0.4f))
+            .background(if (isDisabled) Color.Black.copy(alpha = 0.4f) else DarkGray.copy(alpha = 0.4f))
             .border(
-                if (sessionUseCount == 0 && !isOnCooldown) 2.dp else 1.dp,
-                when {
-                    isOnCooldown -> Color.Transparent
+                width = when {
+                    showReady -> 3.dp
+                    isLastUse && !isDisabled -> 2.dp
+                    sessionUseCount == 0 && !isDisabled -> 2.dp
+                    else -> 1.dp
+                },
+                color = when {
+                    showReady -> SuccessGreen
+                    isDepleted -> FailureRed.copy(alpha = 0.7f)
+                    isLastUse && !isDisabled -> Color(0xFFFF6D00)
+                    isDisabled -> Color.Transparent
                     sessionUseCount == 0 -> MilitaryYellow // not used yet this mission
                     else -> Amber.copy(alpha = 0.3f)
                 }
             )
-            .clickable(enabled = !isOnCooldown, onClick = onClick),
+            .clickable(enabled = !isDisabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        // Cooldown progress bar overlay
-        if (isOnCooldown && cooldownProgress > 0) {
+        // Cooldown remaining overlay (shrinks as the cooldown elapses)
+        if (isCoolingDown && cooldownProgress > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .fillMaxWidth(cooldownProgress)
+                    .fillMaxWidth(cooldownProgress.coerceIn(0f, 1f))
                     .background(Amber.copy(alpha = 0.15f))
                     .align(Alignment.CenterStart)
             )
         }
 
-        // Stratagem Icon
+        // Stratagem Icon (grayscale while unavailable: cooldown/depleted/rearm)
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(stratagem.iconPath)
@@ -742,52 +864,120 @@ fun StratagemTile(
                 .fillMaxSize()
                 .padding(4.dp),
             contentScale = ContentScale.Fit,
-            colorFilter = if (isOnCooldown) {
+            colorFilter = if (isDisabled) {
                 ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) })
             } else null
         )
 
-        // Cooldown Timer
-        if (isOnCooldown && cooldownSeconds > 0) {
-            Text(
-                text = "${cooldownSeconds}S",
-                color = Color.White.copy(alpha = 0.8f),
-                style = Typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+        // Center state text: explicit words, not color alone.
+        when {
+            isDepleted -> Text(
+                text = "DEPLETED",
+                color = FailureRed,
+                fontWeight = FontWeight.Black,
+                fontSize = 14.sp,
+                modifier = Modifier
+                    .background(Color.Black.copy(alpha = 0.65f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+            isCoolingDown && cooldownSeconds > 0 -> Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .background(Color.Black.copy(alpha = 0.4f))
                     .padding(horizontal = 8.dp, vertical = 4.dp)
-            )
+            ) {
+                Text(
+                    text = if (isRearming) "REARMING ${cooldownSeconds}S" else "${cooldownSeconds}S",
+                    color = Color.White.copy(alpha = 0.9f),
+                    style = Typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "${(elapsedFraction * 100).toInt()}% READY",
+                    color = Amber,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp
+                )
+            }
         }
 
-        // Session use count (Bottom Left); "NEW" until first called in
+        // READY tag during the post-cooldown pulse (top left)
+        if (showReady) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .background(SuccessGreen)
+                    .padding(horizontal = 6.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    text = "READY",
+                    color = Color.Black,
+                    fontWeight = FontWeight.Black,
+                    fontSize = 11.sp
+                )
+            }
+        }
+
+        // Session use count (bottom left); "UNUSED" until first called in.
+        // Sits above the cooldown progress bar while cooling down.
         Box(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .background(if (sessionUseCount == 0) MilitaryYellow.copy(alpha = 0.9f) else Color.Black.copy(alpha = 0.6f))
+                .padding(bottom = if (isCoolingDown) 6.dp else 0.dp)
+                .background(
+                    when {
+                        countHighlight -> SuccessGreen
+                        sessionUseCount == 0 -> MilitaryYellow.copy(alpha = 0.9f)
+                        else -> Color.Black.copy(alpha = 0.6f)
+                    }
+                )
                 .padding(horizontal = 6.dp, vertical = 2.dp)
         ) {
             Text(
                 text = if (sessionUseCount == 0) "UNUSED" else "USED x$sessionUseCount",
-                color = if (sessionUseCount == 0) Color.Black else Amber,
+                color = if (sessionUseCount == 0 || countHighlight) Color.Black else Amber,
                 fontWeight = FontWeight.Black,
-                fontSize = 11.sp
+                fontSize = countFontSize.sp
             )
         }
 
-        // Remaining Uses (Top Right)
+        // Remaining uses (top right); LAST USE gets an explicit warning.
         if (usesLeft != null) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .background(if (usesLeft > 0) MilitaryYellow.copy(alpha = 0.85f) else Color.DarkGray.copy(alpha = 0.85f))
+                    .background(
+                        when {
+                            isLastUse -> Color(0xFFFF6D00)
+                            usesLeft > 0 -> MilitaryYellow.copy(alpha = 0.85f)
+                            else -> Color.DarkGray.copy(alpha = 0.85f)
+                        }
+                    )
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
                 Text(
-                    text = "x$usesLeft",
+                    text = if (isLastUse) "LAST USE x1" else "x$usesLeft",
                     color = Color.Black,
                     fontWeight = FontWeight.Black,
                     fontSize = 12.sp
+                )
+            }
+        }
+
+        // Cooldown progress bar along the bottom edge (elapsed fraction).
+        if (isCoolingDown) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .background(Color.Black.copy(alpha = 0.55f))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(elapsedFraction)
+                        .background(Amber)
                 )
             }
         }
@@ -919,48 +1109,105 @@ fun StratagemInputScreen(
                     fontSize = 24.sp
                 )
 
-                Spacer(Modifier.height(32.dp))
+                Spacer(Modifier.height(24.dp))
 
-                // Arrow sequence with visual progress
-                Text("SWIPE THE CODE", color = Color.Gray, style = Typography.labelSmall)
+                // Explicit success/failure words, not just the color flash.
+                when {
+                    isSuccess -> Text(
+                        text = "SEQUENCE ACCEPTED",
+                        color = Color.Black,
+                        fontWeight = FontWeight.Black,
+                        fontSize = 18.sp,
+                        modifier = Modifier
+                            .background(SuccessGreen)
+                            .padding(horizontal = 16.dp, vertical = 6.dp)
+                    )
+                    isFailure -> Text(
+                        text = "WRONG INPUT - SEQUENCE RESET",
+                        color = Color.White,
+                        fontWeight = FontWeight.Black,
+                        fontSize = 18.sp,
+                        modifier = Modifier
+                            .background(FailureRed)
+                            .padding(horizontal = 16.dp, vertical = 6.dp)
+                    )
+                    else -> {
+                        val nextDir = stratagem.sequence.getOrNull(currentInputIndex)
+                        Text(
+                            text = if (nextDir != null) "SWIPE THE CODE - NEXT: ${nextDir.name}" else "SWIPE THE CODE",
+                            color = Color.Gray,
+                            style = Typography.labelSmall
+                        )
+                    }
+                }
                 Spacer(Modifier.height(12.dp))
 
+                // Arrow sequence: entered = green, next = large in a bright
+                // frame, upcoming = dim amber. Readable at a glance.
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     stratagem.sequence.forEachIndexed { index, dir ->
                         val arrowIconPath = "file:///android_asset/a/Stratagem_Arrow_${dir.name.lowercase().replaceFirstChar { it.uppercase() }}.svg"
+                        val isNext = index == currentInputIndex && !isSuccess
 
                         val arrowColor = when {
-                            index < currentInputIndex -> Color.Gray.copy(alpha = 0.4f)  // Already entered → grayed out
-                            index == currentInputIndex -> Color.White                    // Next to enter → bright
-                            else -> Amber.copy(alpha = 0.6f)                             // Upcoming → normal amber
+                            index < currentInputIndex -> SuccessGreen.copy(alpha = 0.75f)
+                            isNext -> Color.White
+                            else -> Amber.copy(alpha = 0.45f)
                         }
 
-                        val arrowSize = if (index == currentInputIndex) 44.dp else 36.dp
-
-                        AsyncImage(
-                            model = ImageRequest.Builder(LocalContext.current)
-                                .data(arrowIconPath)
-                                .crossfade(true)
-                                .decoderFactory(coil.decode.SvgDecoder.Factory())
-                                .build(),
-                            contentDescription = dir.name,
-                            modifier = Modifier.size(arrowSize),
-                            colorFilter = ColorFilter.tint(arrowColor)
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(if (isNext) 76.dp else 44.dp)
+                                .then(
+                                    if (isNext) Modifier
+                                        .background(Amber.copy(alpha = 0.18f))
+                                        .border(2.dp, MilitaryYellow)
+                                    else Modifier
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AsyncImage(
+                                model = ImageRequest.Builder(LocalContext.current)
+                                    .data(arrowIconPath)
+                                    .crossfade(true)
+                                    .decoderFactory(coil.decode.SvgDecoder.Factory())
+                                    .build(),
+                                contentDescription = dir.name,
+                                modifier = Modifier.size(if (isNext) 60.dp else 36.dp),
+                                colorFilter = ColorFilter.tint(arrowColor)
+                            )
+                        }
                     }
                 }
 
-                Spacer(Modifier.height(48.dp))
+                Spacer(Modifier.height(32.dp))
 
-                // Progress indicator
+                // Progress: bar + explicit n/m.
+                val enteredFraction = if (stratagem.sequence.isEmpty()) 0f
+                    else (currentInputIndex.toFloat() / stratagem.sequence.size.toFloat()).coerceIn(0f, 1f)
+                Box(
+                    modifier = Modifier
+                        .width(320.dp)
+                        .height(8.dp)
+                        .background(DarkGray)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(enteredFraction)
+                            .background(if (isFailure) FailureRed else SuccessGreen)
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "${currentInputIndex} / ${stratagem.sequence.size}",
-                    color = Amber.copy(alpha = 0.6f),
+                    text = "${currentInputIndex} / ${stratagem.sequence.size} ENTERED",
+                    color = Amber,
                     style = Typography.bodyLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp
                 )
             }
         }

@@ -11,6 +11,7 @@ official Arrowhead data.
 | `parsed_unverified` | Parsed by `tools/generate_advisor_data.py` from the free-text `damage` / `armor_penetration` strings already in this repo. Those strings have **not** been re-verified against the current game patch, and some are known to be stale (e.g. anti-tank projectile values changed in later patches). Treat as placeholder until checked in-game or against a current wiki revision. |
 | `community_wiki_unverified` | Enemy part values captured from community-maintained wiki/anatomy tables. Plausible and internally consistent, but not independently verified by us. |
 | `community_guide_unverified` | Values from community guides summarising wiki data. Weakest tier we ship. |
+| `wiki_retrieved_2026-12-28` | Values read from helldivers.wiki.gg pages / the Decodedata-Attacks module on 2026-12-28 (see below). Each such component/part carries `source` + `retrieved_at`. Community wiki data, not official Arrowhead data; some pages' crawl snapshots are older than the retrieval date. |
 | `null` | Unknown. We would rather show "unknown" than invent a number. |
 
 ## Mechanics we rely on
@@ -54,3 +55,56 @@ secondary, 1 = incidental.
   the 650 stored here. Re-verify before trusting breakpoints.
 - Enemy HP/armor also shifts between patches (e.g. Charger armor 5 -> 4 in
   patch 01.001.100). Every row should eventually carry a patch version.
+
+## Wiki retrieval of 2026-12-28 (topic 2)
+
+Primary source: the Helldivers Wiki, https://helldivers.wiki.gg/ - in
+particular `Module:Decodedata-Attacks/data.json` (crawl snapshot 2026-12-25),
+which chains weapon -> attacks -> projectile/explosion/beam/arc ->
+damageid -> damage {dmg, dmg2, ap1-ap4, demo, stun, push, element/status},
+plus explosion radii r1/r2/r3 and projectile pellets. Wiki content is
+licensed **CC BY-NC-SA**; attribution: values derived from the Helldivers
+Wiki contributors, retrieved 2026-12-28, modifications noted inline via
+`label`/`confidence`. Re-import: `python3 tools/import_wiki_data.py`
+(see `--help`; `--input` for a local module download, `--dry-run` to only
+report mapped/unmapped, `--apply-overrides` to re-apply the hand-retrieved
+values in `tools/wiki_overrides.json`, `--validate` for local validation +
+coverage). The importer never guesses: unmapped profile ids and unresolved
+attacks are reported, unknown values stay `null`.
+
+Pages read for the shipped values include: Damage (AV scale: Unarmored I=0,
+Unarmored II/Very Light=1, Light=2, Medium=3, Heavy=4, Tank I=5, II=6,
+III=7, IV=8, V=9, VI=10), Charger, Bile Titan, Impaler, Hulk Scorcher
+(Bruiser/Firebomber share the anatomy), Factory Strider, Annihilator Tank,
+Overseer, Elevated Overseer, and weapon pages for MG-43, APW-1, M-105,
+MG-206, AC-8, RS-422, ARC-3, GL-21, FLAM-40, LAS-99, StA-X3, PLAS-45.
+Enemy anatomy tables give HP/AV/durable/%-to-main/constitution/fatal/ExDR;
+parts whose HP is the shared Main pool ship `hp: null` + `main_hp`.
+"Overflow Cap?" on the wiki is a boolean cap, not a percent, so
+`overflow_percent` is left `null` everywhere until its semantics are agreed
+with the advisor topic. Fatal "(Downs)" parts: Hulk legs ship
+`fatal: false`, Hulk heatsink and Charger butt ship `fatal: true`.
+
+Known discrepancies / not verified:
+- The module JSON still lists Orbital 120mm projectile 2500 and Orbital
+  Railcannon 7500, while the wiki patch page 1.006.300 (6.3.0) raised them
+  to 3500 and 10000 (matching the repo strings); shipped values follow the
+  patch page and say so in `label`.
+- MG-206: repo string says 165/round, the wiki page crawl showed 150/35;
+  standard 165 was kept and durable left `null` rather than mixing sources.
+- Some weapon/enemy pages are old crawl snapshots (e.g. Impaler and
+  Annihilator Tank anatomy, several 2024 weapon pages); values may lag
+  later balance patches. `game_version` is `null` where the page did not
+  state one.
+- Harvester anatomy was found only without durable percentages, and
+  `durable_percent` is non-nullable in the schema, so Harvester parts are
+  NOT shipped yet. Charger Behemoth ships only its verified Head row.
+- Still empty (honest `parse_status`, no invented numbers): utility/
+  objective stratagems (`no_damage`), Orbital/EMS Mortar stun-only
+  (`status_only_no_damage`), SEAF Artillery (`varies_by_shell`), and
+  AX/FLAM-75 Hot Dog, A/FLAM-40 Flame Sentry, M-103 Supply FRV
+  (`unparsed` - no reliable DPS/durable figures retrieved).
+- Alt fire modes (Recoilless HE, Autocannon flak, Epoch base charge,
+  W.A.S.P. artillery, Railgun unsafe) are recorded in component `label`s,
+  not as extra components, so breakpoint sums do not double-count.
+- Coverage before/after: see `tools/coverage_report.md`.

@@ -5,8 +5,9 @@ import kotlinx.serialization.Serializable
 import kotlin.math.ceil
 
 /**
- * Structured damage model. Values are parsed from the repo's existing
- * free-text strings and marked unverified - see DATA_SOURCES.md.
+ * Structured damage model. Values are parsed from the repo's existing free-text strings
+ * (marked unverified) or retrieved from helldivers.wiki.gg on
+ * 2026-12-28 (confidence wiki_retrieved_2026-12-28) - see DATA_SOURCES.md.
  * Unknown durable damage stays null; it is never guessed.
  */
 @Serializable
@@ -18,6 +19,21 @@ data class DamageComponent(
     @SerialName("armor_penetration") val armorPenetration: Int? = null,
     val per: String, // per_round, per_bomb, per_second, per_hit, ...
     val confidence: String,
+    // Optional wiki-retrieved fields (2026-12-28 schema extension).
+    // apByAngle: AP at direct / slight / large / extreme impact angle.
+    @SerialName("ap_by_angle") val apByAngle: List<Int?>? = null,
+    val element: String? = null,
+    val demo: Int? = null, // demolition force
+    val stun: Int? = null, // stagger/stun force
+    val push: Int? = null, // push force
+    val pellets: Int? = null,
+    @SerialName("explosion_inner_radius_m") val explosionInnerRadiusM: Double? = null,
+    @SerialName("explosion_outer_radius_m") val explosionOuterRadiusM: Double? = null,
+    @SerialName("explosion_max_radius_m") val explosionMaxRadiusM: Double? = null, // shockwave radius
+    @SerialName("status_effects") val statusEffects: List<String> = emptyList(),
+    @SerialName("fire_rate_rpm") val fireRateRpm: Int? = null,
+    val source: String? = null,
+    @SerialName("retrieved_at") val retrievedAt: String? = null,
 )
 
 @Serializable
@@ -28,6 +44,9 @@ data class DamageProfile(
     @SerialName("raw_armor_penetration") val rawArmorPenetration: String? = null,
     val components: List<DamageComponent> = emptyList(),
     @SerialName("parse_status") val parseStatus: String,
+    val source: String? = null,
+    @SerialName("retrieved_at") val retrievedAt: String? = null,
+    @SerialName("game_version") val gameVersion: String? = null,
 )
 
 @Serializable
@@ -44,6 +63,11 @@ data class EnemyPart(
     val explosionDamageResistancePercent: Int? = null,
     val confidence: String,
     val source: String,
+    @SerialName("main_hp") val mainHp: Int? = null,
+    @SerialName("overflow_percent") val overflowPercent: Int? = null,
+    val constitution: Int? = null,
+    @SerialName("retrieved_at") val retrievedAt: String? = null,
+    @SerialName("game_version") val gameVersion: String? = null,
 )
 
 object Breakpoints {

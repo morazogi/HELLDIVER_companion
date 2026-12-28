@@ -6,6 +6,10 @@ import android.os.Vibrator
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.helldivers2wrist_pad.model.Direction
+import com.example.helldivers2wrist_pad.feedback.FeedbackEvent
+import com.example.helldivers2wrist_pad.feedback.FeedbackKind
+import com.example.helldivers2wrist_pad.feedback.FeedbackQueue
+import com.example.helldivers2wrist_pad.feedback.HapticsPatterns
 import com.example.helldivers2wrist_pad.advisor.DamageProfile
 import com.example.helldivers2wrist_pad.advisor.EnemyPart
 import com.example.helldivers2wrist_pad.advisor.SessionRecord
@@ -86,10 +90,150 @@ class StratagemViewModel @Inject constructor(
 
     private var sessionStartedAtMs: Long = 0L
 
+    // --- Live feedback (banners + haptics) ---
+    private val feedbackQueue = FeedbackQueue(maxVisible = 3, dedupeWindowMs = 4_000L)
+
+    /** Banners to show right now, highest priority first. Expire by TTL. */
+    private val _feedbackEvents = MutableStateFlow<List<FeedbackEvent>>(emptyList())
+    val feedbackEvents: StateFlow<List<FeedbackEvent>> = _feedbackEvents.asStateFlow()
+
+    private val feedbackPrefs = context.getSharedPreferences("feedback_prefs", Context.MODE_PRIVATE)
+
+    private val _hapticsEnabled = MutableStateFlow(feedbackPrefs.getBoolean("haptics_enabled", true))
+    val hapticsEnabled: StateFlow<Boolean> = _hapticsEnabled.asStateFlow()
+
+    /** Unused-stratagem reminder fires at most once per mission. */
+    private var unusedReminderSent = false
+
     init {
         loadStratagems()
         loadAdvisorData()
         loadSessionHistory()
+        observeConnectionForFeedback()
+        startFeedbackTicker()
+    }
+
+    fun dismissFeedback(id: String) {
+        if (feedbackQueue.dismiss(id)) publishFeedback()
+    }
+
+    fun setHapticsEnabled(enabled: Boolean) {
+        _hapticsEnabled.value = enabled
+        feedbackPrefs.edit().putBoolean("haptics_enabled", enabled).apply()
+    }
+
+    /**
+     * Enqueue a feedback event and vibrate its pattern. By default vibration
+     * happens only when the event is newly shown — repeats merged by the
+     * queue's dedupe window stay silent, so a repeated READY does not buzz
+     * again. Direct input feedback (INPUT_OK / FAILURE) passes
+     * [alwaysVibrate]: every arrow press must be felt even though the
+     * banner itself is deduplicated into one.
+     */
+    private fun emitFeedback(
+        kind: FeedbackKind,
+        title: String,
+        message: String,
+        stratagemId: String? = null,
+        dedupeKey: String,
+        alwaysVibrate: Boolean = false,
+    ) {
+        val now = System.currentTimeMillis()
+        val event = FeedbackEvent(
+            id = "$dedupeKey@$now",
+            kind = kind,
+            title = title,
+            message = message,
+            stratagemId = stratagemId,
+            createdAtMs = now,
+            dedupeKey = dedupeKey,
+        )
+        val isNew = feedbackQueue.enqueue(event, now)
+        publishFeedback(now)
+        if (isNew || alwaysVibrate) vibrateFor(kind)
+    }
+
+    private fun publishFeedback(nowMs: Long = System.currentTimeMillis()) {
+        val visible = feedbackQueue.visible(nowMs)
+        if (visible != _feedbackEvents.value) _feedbackEvents.value = visible
+    }
+
+    private fun vibrateFor(kind: FeedbackKind) {
+        if (!_hapticsEnabled.value) return
+        val pattern = HapticsPatterns.patternFor(kind) ?: return
+        if (!vibrator.hasVibrator()) return
+        vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+    }
+
+    /** Prune expired banners and check the once-per-mission unused reminder. */
+    private fun startFeedbackTicker() {
+        viewModelScope.launch {
+            while (true) {
+                delay(250)
+                val now = System.currentTimeMillis()
+                publishFeedback(now)
+                maybeRemindUnused(now)
+            }
+        }
+    }
+
+    /**
+     * Unused reminder rule (once per mission, deliberately not nagging):
+     * at least 5 minutes into the mission, at least 3 stratagems already
+     * called in, and some loadout stratagem (Eagle Rearm excluded — it is
+     * a utility command, not a pick) still never used.
+     */
+    private fun maybeRemindUnused(nowMs: Long) {
+        if (unusedReminderSent || sessionStartedAtMs == 0L) return
+        if (nowMs - sessionStartedAtMs < 5 * 60_000L) return
+        if (_sessionUses.value.values.sum() < 3) return
+        val unused = _candidates.value.filter {
+            it.name != "Eagle Rearm" && (_sessionUses.value[it.id] ?: 0) == 0
+        }
+        if (unused.isEmpty()) return
+        unusedReminderSent = true
+        val names = unused.take(3).joinToString(", ") { it.name.uppercase() }
+        val extra = if (unused.size > 3) " +${unused.size - 3} MORE" else ""
+        emitFeedback(
+            kind = FeedbackKind.UNUSED_REMINDER,
+            title = "STILL UNUSED THIS MISSION",
+            message = names + extra,
+            dedupeKey = "unused_reminder",
+        )
+    }
+
+    /** CONNECTION_LOST on a live link dropping, CONNECTION_RESTORED only
+     *  when a previously lost link comes back (not on first connect). */
+    private fun observeConnectionForFeedback() {
+        viewModelScope.launch {
+            var previous: WebSocketManager.ConnectionState? = null
+            var linkWasLost = false
+            webSocketManager.connectionState.collect { state ->
+                val wasConnected = previous is WebSocketManager.ConnectionState.Connected
+                when {
+                    wasConnected && (state is WebSocketManager.ConnectionState.Disconnected ||
+                        state is WebSocketManager.ConnectionState.Failed) -> {
+                        linkWasLost = true
+                        emitFeedback(
+                            kind = FeedbackKind.CONNECTION_LOST,
+                            title = "CONNECTION LOST",
+                            message = "Uplink to the host dropped",
+                            dedupeKey = "connection_lost",
+                        )
+                    }
+                    state is WebSocketManager.ConnectionState.Connected && linkWasLost -> {
+                        linkWasLost = false
+                        emitFeedback(
+                            kind = FeedbackKind.CONNECTION_RESTORED,
+                            title = "CONNECTION RESTORED",
+                            message = "Uplink re-established",
+                            dedupeKey = "connection_restored",
+                        )
+                    }
+                }
+                previous = state
+            }
+        }
     }
 
     private fun loadAdvisorData() {
@@ -238,6 +382,9 @@ class StratagemViewModel @Inject constructor(
         sessionStartedAtMs = System.currentTimeMillis()
         _inputBuffer.value = emptyList()
         _isRearming.value = false
+        unusedReminderSent = false
+        feedbackQueue.clear()
+        publishFeedback()
     }
 
     /**
@@ -281,6 +428,17 @@ class StratagemViewModel @Inject constructor(
                 // Check if the full sequence is complete
                 if (_currentInputIndex.value >= active.sequence.size) {
                     handleSuccess()
+                } else {
+                    // Short tick + tiny banner; dedupe merges rapid arrows
+                    // into one refreshed event instead of a stack.
+                    emitFeedback(
+                        kind = FeedbackKind.INPUT_OK,
+                        title = "${direction.name} OK",
+                        message = "${_currentInputIndex.value} / ${active.sequence.size} entered",
+                        stratagemId = active.id,
+                        dedupeKey = "input_ok:${active.id}",
+                        alwaysVibrate = true,
+                    )
                 }
             } else {
                 // Wrong input — reset with Ctrl flicker
@@ -293,7 +451,13 @@ class StratagemViewModel @Inject constructor(
         viewModelScope.launch {
             val match = _candidates.value.find { it.sequence == _inputBuffer.value }
             _isSuccess.value = true
-            vibrateSuccess()
+            emitFeedback(
+                kind = FeedbackKind.SUCCESS,
+                title = "SEQUENCE ACCEPTED",
+                message = (match?.name ?: _activeStratagem.value?.name ?: "Stratagem").uppercase() + " called in",
+                stratagemId = match?.id,
+                dedupeKey = "success:${match?.id}",
+            )
             
             if (match != null) {
                 match.id?.let { _sessionUses.value = UsageTracker.recordUse(_sessionUses.value, it) }
@@ -319,6 +483,24 @@ class StratagemViewModel @Inject constructor(
             val next = (current - 1).coerceAtLeast(0)
             val newUses = _remainingUses.value + (id to next)
             _remainingUses.value = newUses
+
+            // Warn exactly at the transitions that matter: one left, none left.
+            when (next) {
+                1 -> emitFeedback(
+                    kind = FeedbackKind.LAST_USE,
+                    title = "LAST USE",
+                    message = stratagem.name.uppercase() + " has 1 use left before rearm",
+                    stratagemId = id,
+                    dedupeKey = "last_use:$id",
+                )
+                0 -> emitFeedback(
+                    kind = FeedbackKind.DEPLETED,
+                    title = "DEPLETED",
+                    message = stratagem.name.uppercase() + " is out of uses until rearm",
+                    stratagemId = id,
+                    dedupeKey = "depleted:$id",
+                )
+            }
 
             // Apply universal 15s Eagle cooldown to ALL Eagle strikes
             applyUniversalEagleCooldown()
@@ -349,12 +531,27 @@ class StratagemViewModel @Inject constructor(
             // Remove the 15s cooldown for Eagle items, but don't overwrite if they are rearming
             if (!_isRearming.value) {
                 val updated = _cooldowns.value.toMutableMap()
+                var clearedAny = false
                 _candidates.value.forEach { strat ->
                     if (strat.category == "Eagle Strikes" && strat.name != "Eagle Rearm") {
-                        strat.id?.let { if (updated[it] == endTime) updated.remove(it) }
+                        strat.id?.let {
+                            if (updated[it] == endTime) {
+                                updated.remove(it)
+                                clearedAny = true
+                            }
+                        }
                     }
                 }
                 _cooldowns.value = updated
+                // One shared READY for all Eagles, not one banner per strike.
+                if (clearedAny) {
+                    emitFeedback(
+                        kind = FeedbackKind.READY,
+                        title = "EAGLE STRIKES READY",
+                        message = "Eagle cooldown complete",
+                        dedupeKey = "ready:eagle",
+                    )
+                }
             }
         }
     }
@@ -362,6 +559,12 @@ class StratagemViewModel @Inject constructor(
     private fun triggerRearm() {
         if (_isRearming.value) return
         _isRearming.value = true
+        emitFeedback(
+            kind = FeedbackKind.REARM_STARTED,
+            title = "EAGLE REARMING",
+            message = "Eagle strikes unavailable for 120s",
+            dedupeKey = "rearm_started",
+        )
 
         val rearmTimeSec = 120L
         val endTime = System.currentTimeMillis() + (rearmTimeSec * 1000)
@@ -398,6 +601,13 @@ class StratagemViewModel @Inject constructor(
                 }
             }
             _cooldowns.value = finalCooldowns
+
+            emitFeedback(
+                kind = FeedbackKind.REARM_DONE,
+                title = "EAGLE REARMED",
+                message = "All Eagle uses restored",
+                dedupeKey = "rearm_done",
+            )
         }
     }
 
@@ -412,20 +622,21 @@ class StratagemViewModel @Inject constructor(
         viewModelScope.launch {
             val endTime = System.currentTimeMillis() + (seconds * 1000)
             _cooldowns.value = _cooldowns.value + (id to endTime)
-            
-            delay(seconds * 1000)
-            
-            _cooldowns.value = _cooldowns.value - id
-        }
-    }
 
-    private fun handleFailure() {
-        viewModelScope.launch {
-            _isFailure.value = true
-            vibrateFailure()
-            delay(500)
-            resetModule()
-            _isFailure.value = false
+            delay(seconds * 1000)
+
+            // Only the cooldown this call started may announce READY; if a
+            // newer cooldown replaced it, that one announces itself later.
+            if (_cooldowns.value[id] == endTime) {
+                _cooldowns.value = _cooldowns.value - id
+                emitFeedback(
+                    kind = FeedbackKind.READY,
+                    title = stratagem.name.uppercase() + " READY",
+                    message = "Cooldown complete",
+                    stratagemId = id,
+                    dedupeKey = "ready:$id",
+                )
+            }
         }
     }
 
@@ -436,7 +647,14 @@ class StratagemViewModel @Inject constructor(
     private fun handleFailureWithCtrlReset() {
         viewModelScope.launch {
             _isFailure.value = true
-            vibrateFailure()
+            emitFeedback(
+                kind = FeedbackKind.FAILURE,
+                title = "WRONG INPUT",
+                message = "Sequence reset - start the code again",
+                stratagemId = _activeStratagem.value?.id,
+                dedupeKey = "failure:${_activeStratagem.value?.id}",
+                alwaysVibrate = true,
+            )
 
             // Release Ctrl
             webSocketManager.sendMessage(Message.ModeExit(UUID.randomUUID().toString()))
@@ -460,14 +678,5 @@ class StratagemViewModel @Inject constructor(
             strat.id?.let { _selectedIds.value.contains(it) } ?: false
         }
         _candidates.value = selected
-    }
-
-    private fun vibrateSuccess() {
-        val pattern = longArrayOf(0, 50, 50, 50)
-        vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
-    }
-
-    private fun vibrateFailure() {
-        vibrator.vibrate(VibrationEffect.createOneShot(250, VibrationEffect.DEFAULT_AMPLITUDE))
     }
 }

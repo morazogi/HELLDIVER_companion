@@ -5,7 +5,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "lift_860_hover_pack",
@@ -13,7 +13,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "lift_182_warp_pack",
@@ -39,7 +39,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "guard_dog_rover",
@@ -72,8 +72,36 @@
     "name": "AX/TX-13 Guard Dog Dog Breath",
     "raw_damage": "Gas DoT + Confusion Debuff",
     "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
-    "components": [],
-    "parse_status": "unparsed"
+    "components": [
+      {
+        "ap_by_angle": [
+          5,
+          5,
+          5,
+          0
+        ],
+        "armor_penetration": 5,
+        "demo": 5,
+        "durable_damage": 1.0,
+        "element": "Gas",
+        "kind": "dot",
+        "label": "Drone Chem Gun direct tick (tick rate unknown; gas DoT/confusion not quantified)",
+        "per": "per_tick",
+        "push": 5,
+        "standard_damage": 1.0,
+        "status_effects": [
+          "Gas",
+          "Gas Confusion"
+        ],
+        "stun": 10,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
+      }
+    ],
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "ax/arc_3_guard_dog_k_9",
@@ -117,7 +145,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "sh_51_directional_shield",
@@ -125,7 +153,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "shield_generator_pack",
@@ -133,7 +161,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "eagle_strafing_run",
@@ -222,7 +250,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "eagle_110mm_rocket_pods",
@@ -258,25 +286,51 @@
     "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 1400.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          7,
+          7,
+          7,
+          7
+        ],
         "armor_penetration": 7,
-        "per": "per_round",
-        "confidence": "parsed_unverified"
+        "demo": 50,
+        "durable_damage": 2000.0,
+        "kind": "projectile",
+        "label": "Bomb 500kg",
+        "per": "per_bomb",
+        "push": 15,
+        "standard_damage": 2000.0,
+        "status_effects": [],
+        "stun": 20,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 1200.0,
-        "durable_damage": 1200.0,
+        "ap_by_angle": [
+          6,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 6,
-        "per": "per_round",
-        "confidence": "parsed_unverified"
+        "demo": 50,
+        "durable_damage": 1500.0,
+        "explosion_inner_radius_m": 10.0,
+        "explosion_max_radius_m": 35.0,
+        "explosion_outer_radius_m": 25.0,
+        "kind": "explosion",
+        "per": "per_bomb",
+        "source": "https://game.antewise.com/guides/helldivers-2-explosion-radii/",
+        "standard_damage": 1500.0,
+        "status_effects": [],
+        "confidence": "wiki_retrieved_2026-12-28",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "eagle_rearm",
@@ -284,7 +338,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "hmg_emplacement",
@@ -310,7 +364,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "anti_personnel_minefield",
@@ -453,7 +507,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "resupply",
@@ -461,7 +515,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "Hellpod Impact: AP 10 (Massive)",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "seaf_artillery",
@@ -469,7 +523,7 @@
     "raw_damage": "Varies by shell type",
     "raw_armor_penetration": "Varies (Explosive: AP 6 / Mini-Nuke: AP 7 / EMS: N/A)",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "varies_by_shell"
   },
   {
     "id": "hellbomb",
@@ -513,7 +567,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "super_earth_flag",
@@ -521,7 +575,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "upload_data",
@@ -529,7 +583,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "sssd_delivery",
@@ -537,7 +591,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "seismic_probe",
@@ -545,7 +599,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "orbital_gatling_barrage",
@@ -590,25 +644,42 @@
     "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 3500.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          7,
+          7,
+          6,
+          6
+        ],
         "armor_penetration": 7,
+        "demo": 50,
+        "durable_damage": 3500.0,
+        "kind": "projectile",
+        "label": "120mm HE shell (module still lists 2500; patch 6.3.0 raised to 3500)",
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "push": 20,
+        "standard_damage": 3500.0,
+        "status_effects": [],
+        "stun": 20,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 6,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "durable_damage": 1200.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 1200.0,
-        "durable_damage": 1200.0,
-        "armor_penetration": 6,
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "standard_damage": 1200.0,
+        "status_effects": [],
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_380mm_he_barrage",
@@ -617,25 +688,42 @@
     "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
     "components": [
       {
+        "ap_by_angle": [
+          8,
+          7,
+          6,
+          6
+        ],
+        "armor_penetration": 8,
+        "demo": 50,
+        "durable_damage": 4000.0,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 4000.0,
-        "durable_damage": null,
-        "armor_penetration": 7,
+        "label": "380mm HE shell",
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "push": 20,
+        "standard_damage": 4000.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 6,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "durable_damage": 1500.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 1500.0,
-        "durable_damage": 1500.0,
-        "armor_penetration": 6,
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "standard_damage": 1500.0,
+        "status_effects": [],
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_walking_barrage",
@@ -644,25 +732,33 @@
     "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 4000.0,
-        "durable_damage": null,
         "armor_penetration": 7,
+        "durable_damage": 4000.0,
+        "kind": "projectile",
+        "label": "380mm-class shell (patch 6.3.0: 4000/4000)",
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "standard_damage": 4000.0,
+        "status_effects": [],
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 6,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "durable_damage": 1500.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 1500.0,
-        "durable_damage": 1500.0,
-        "armor_penetration": 6,
         "per": "per_shell",
-        "confidence": "parsed_unverified"
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "standard_damage": 1500.0,
+        "status_effects": [],
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_laser",
@@ -689,16 +785,30 @@
     "raw_armor_penetration": "AP 8+ (Ignores all armor)",
     "components": [
       {
+        "ap_by_angle": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "armor_penetration": 7,
+        "demo": 50,
+        "durable_damage": 10000.0,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 10000.0,
-        "durable_damage": null,
-        "armor_penetration": 8,
+        "label": "railcannon (module still lists 7500 AP7; patch 6.3.0 raised damage to 10000)",
         "per": "per_hit",
-        "confidence": "parsed_unverified"
+        "push": 35,
+        "standard_damage": 10000.0,
+        "status_effects": [],
+        "stun": 60,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_napalm_barrage",
@@ -707,16 +817,54 @@
     "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
     "components": [
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 250.0,
-        "durable_damage": 250.0,
+        "ap_by_angle": [
+          5,
+          5,
+          5,
+          0
+        ],
+        "armor_penetration": 5,
+        "demo": 30,
+        "durable_damage": 500.0,
+        "kind": "projectile",
+        "label": "napalm shell",
+        "per": "per_shell",
+        "push": 15,
+        "standard_damage": 500.0,
+        "status_effects": [],
+        "stun": 20,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
+      },
+      {
+        "ap_by_angle": [
+          3,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 3,
-        "per": "per_hit",
-        "confidence": "parsed_unverified"
+        "demo": 30,
+        "durable_damage": 350.0,
+        "element": "Fire",
+        "kind": "explosion",
+        "per": "per_shell",
+        "push": 40,
+        "standard_damage": 350.0,
+        "status_effects": [
+          "Fire",
+          "BurningHeavy"
+        ],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_precision_strike",
@@ -725,25 +873,42 @@
     "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
     "components": [
       {
+        "ap_by_angle": [
+          8,
+          7,
+          6,
+          6
+        ],
+        "armor_penetration": 8,
+        "demo": 50,
+        "durable_damage": 4000.0,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 4000.0,
-        "durable_damage": null,
-        "armor_penetration": 7,
+        "label": "precision shell (patch 6.3.0: 4000/4000 + 1500 explosion)",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 20,
+        "source": "https://en.namu.wiki/w/HELLDIVERS%202/%EC%8A%A4%ED%8A%B8%EB%9D%84%EC%A0%9C%EC%96%B4/%EA%B3%B5%EA%B2%A9",
+        "standard_damage": 4000.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 6,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "durable_damage": 1500.0,
         "kind": "explosion",
         "label": null,
+        "per": "per_shell",
+        "source": "https://helldivers.wiki.gg/wiki/1.006.300",
         "standard_damage": 1500.0,
-        "durable_damage": 1500.0,
-        "armor_penetration": 6,
-        "per": "per_round",
-        "confidence": "parsed_unverified"
+        "status_effects": [],
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/1.006.300",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "orbital_gas_strike",
@@ -778,7 +943,7 @@
     "raw_damage": "N/A (Stun Only)",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "status_only_no_damage"
   },
   {
     "id": "orbital_smoke_strike",
@@ -786,7 +951,7 @@
     "raw_damage": "N/A",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "no_damage"
   },
   {
     "id": "machine_gun_sentry",
@@ -902,7 +1067,7 @@
     "raw_damage": "N/A (Stun Only)",
     "raw_armor_penetration": "N/A",
     "components": [],
-    "parse_status": "no_damage_or_varies"
+    "parse_status": "status_only_no_damage"
   },
   {
     "id": "a/flam_40_flame_sentry",
@@ -973,16 +1138,30 @@
     "raw_armor_penetration": "AP 3 (Medium)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 80.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          3,
+          3,
+          3,
+          1
+        ],
         "armor_penetration": 3,
+        "demo": 10,
+        "durable_damage": 23.0,
+        "fire_rate_rpm": 900,
+        "kind": "projectile",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 12,
+        "standard_damage": 90.0,
+        "status_effects": [],
+        "stun": 20,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/MG-43_Machine_Gun",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/MG-43_Machine_Gun",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "anti_materiel_rifle",
@@ -991,16 +1170,30 @@
     "raw_armor_penetration": "AP 4 (Medium+)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 450.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          4,
+          4,
+          4,
+          0
+        ],
         "armor_penetration": 4,
+        "demo": 20,
+        "durable_damage": 180.0,
+        "fire_rate_rpm": 400,
+        "kind": "projectile",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 450.0,
+        "status_effects": [],
+        "stun": 25,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/APW-1_Anti-Materiel_Rifle",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/APW-1_Anti-Materiel_Rifle",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "stalwart",
@@ -1009,16 +1202,30 @@
     "raw_armor_penetration": "AP 2 (Light)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 55.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          2,
+          2,
+          2,
+          0
+        ],
         "armor_penetration": 2,
+        "demo": 10,
+        "durable_damage": 14.0,
+        "fire_rate_rpm": 1150,
+        "kind": "projectile",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 10,
+        "standard_damage": 60.0,
+        "status_effects": [],
+        "stun": 10,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/M-105_Stalwart",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/M-105_Stalwart",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "expendable_anti_tank",
@@ -1027,25 +1234,41 @@
     "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 650.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          6,
+          6,
+          6,
+          3
+        ],
         "armor_penetration": 6,
+        "demo": 30,
+        "durable_damage": 2000.0,
+        "kind": "projectile",
+        "label": "Rocket 75mm HEAT",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 2000.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 3,
+        "confidence": "parsed_unverified",
+        "durable_damage": 150.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
-        "armor_penetration": 3,
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "source": null,
+        "standard_damage": 150.0,
+        "status_effects": []
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "recoilless_rifle",
@@ -1054,25 +1277,41 @@
     "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 650.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          6,
+          6,
+          6,
+          3
+        ],
         "armor_penetration": 6,
+        "demo": 30,
+        "durable_damage": 3200.0,
+        "kind": "projectile",
+        "label": "Grenade 85mm HEAT (HE alt: 750/750 AP5)",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 3200.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 3,
+        "confidence": "parsed_unverified",
+        "durable_damage": 150.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
-        "armor_penetration": 3,
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "source": null,
+        "standard_damage": 150.0,
+        "status_effects": []
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "flamethrower",
@@ -1081,16 +1320,57 @@
     "raw_armor_penetration": "AP 3 (Medium) / DoT ignores standard armor",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 300.0,
-        "durable_damage": null,
-        "armor_penetration": 3,
+        "ap_by_angle": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "armor_penetration": 4,
+        "demo": 10,
+        "durable_damage": 450.0,
+        "element": "Fire",
+        "kind": "dot",
+        "label": "direct flame DPS (wiki estimate) + Fire status",
         "per": "per_second",
-        "confidence": "parsed_unverified"
+        "push": 5,
+        "standard_damage": 450.0,
+        "status_effects": [
+          "Fire"
+        ],
+        "stun": 5,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/FLAM-40_Flamethrower",
+        "retrieved_at": "2026-12-28"
+      },
+      {
+        "ap_by_angle": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "armor_penetration": 4,
+        "demo": 0,
+        "durable_damage": 50.0,
+        "element": "Fire",
+        "kind": "dot",
+        "label": "burning DoT",
+        "per": "per_second",
+        "push": 0,
+        "standard_damage": 50.0,
+        "status_effects": [
+          "Fire"
+        ],
+        "stun": 0,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/FLAM-40_Flamethrower",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/FLAM-40_Flamethrower",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "autocannon",
@@ -1099,25 +1379,54 @@
     "raw_armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 260.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          4,
+          4,
+          4,
+          0
+        ],
         "armor_penetration": 4,
+        "demo": 30,
+        "durable_damage": 260.0,
+        "fire_rate_rpm": 190,
+        "kind": "projectile",
+        "label": "APHET (flak alt: 150/150 AP2 + 190 explosion + 110/35 shrapnel)",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 20,
+        "standard_damage": 325.0,
+        "status_effects": [],
+        "stun": 30,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/AC-8_Autocannon",
+        "retrieved_at": "2026-12-28"
       },
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
+        "ap_by_angle": [
+          3,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 3,
+        "demo": 30,
+        "durable_damage": 150.0,
+        "explosion_inner_radius_m": 2.0,
+        "explosion_max_radius_m": 5.5,
+        "explosion_outer_radius_m": 4.0,
+        "kind": "explosion",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 40,
+        "standard_damage": 150.0,
+        "status_effects": [],
+        "stun": 40,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/AC-8_Autocannon",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/AC-8_Autocannon",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "heavy_machine_gun",
@@ -1126,16 +1435,31 @@
     "raw_armor_penetration": "AP 4 (Medium+)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 165.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          4,
+          4,
+          3,
+          0
+        ],
         "armor_penetration": 4,
+        "demo": 15,
+        "durable_damage": null,
+        "fire_rate_rpm": 750,
+        "kind": "projectile",
+        "label": "standard kept from repo string (165); wiki crawl showed 150/35 durable, durable not carried over",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 20,
+        "standard_damage": 165.0,
+        "status_effects": [],
+        "stun": 25,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/MG-206_Heavy_Machine_Gun",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/MG-206_Heavy_Machine_Gun",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "airburst_rocket_launcher",
@@ -1162,25 +1486,41 @@
     "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 400.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          6,
+          6,
+          6,
+          3
+        ],
         "armor_penetration": 6,
+        "demo": 30,
+        "durable_damage": 1100.0,
+        "kind": "projectile",
+        "label": "Missile 66mm",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 1100.0,
+        "status_effects": [],
+        "stun": 40,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 3,
+        "confidence": "parsed_unverified",
+        "durable_damage": 150.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
-        "armor_penetration": 3,
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "source": null,
+        "standard_damage": 150.0,
+        "status_effects": []
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "railgun",
@@ -1189,16 +1529,31 @@
     "raw_armor_penetration": "Safe Mode: AP 4 / Unsafe Mode: Scales up to AP 7 (Massive)",
     "components": [
       {
+        "ap_by_angle": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "armor_penetration": 5,
+        "demo": 10,
+        "durable_damage": 225.0,
+        "fire_rate_rpm": 60,
         "kind": "projectile",
-        "label": "range 600-900 (max stored)",
-        "standard_damage": 900.0,
-        "durable_damage": null,
-        "armor_penetration": 4,
+        "label": "safe mode (unsafe up to 1500/562.5)",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 15,
+        "standard_damage": 600.0,
+        "status_effects": [],
+        "stun": 35,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/RS-422_Railgun",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed_range_max"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/RS-422_Railgun",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "spear",
@@ -1207,25 +1562,41 @@
     "raw_armor_penetration": "Projectile: AP 6 to AP 8 (Angle dependent) / Explosion: AP 5",
     "components": [
       {
+        "ap_by_angle": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "armor_penetration": 7,
+        "demo": 40,
+        "durable_damage": 4000.0,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 1000.0,
-        "durable_damage": null,
-        "armor_penetration": 6,
+        "label": "Missile Faf",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 4000.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "armor_penetration": 5,
+        "confidence": "parsed_unverified",
+        "durable_damage": 200.0,
         "kind": "explosion",
         "label": null,
-        "standard_damage": 200.0,
-        "durable_damage": 200.0,
-        "armor_penetration": 5,
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "source": null,
+        "standard_damage": 200.0,
+        "status_effects": []
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "tx_41_sterilizer",
@@ -1234,16 +1605,34 @@
     "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 25.0,
-        "durable_damage": null,
-        "armor_penetration": 3,
-        "per": "per_second",
-        "confidence": "parsed_unverified"
+        "ap_by_angle": [
+          5,
+          5,
+          5,
+          0
+        ],
+        "armor_penetration": 5,
+        "demo": 5,
+        "durable_damage": 1.0,
+        "element": "Gas",
+        "kind": "dot",
+        "label": "Spray Chem Gun direct tick (tick rate unknown; gas DoT/confusion not quantified)",
+        "per": "per_tick",
+        "push": 5,
+        "standard_damage": 1.0,
+        "status_effects": [
+          "Gas",
+          "Gas Confusion"
+        ],
+        "stun": 10,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/Module:Decodedata-Attacks/data.json",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "s_11_speargun",
@@ -1315,25 +1704,54 @@
     "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
     "components": [
       {
+        "ap_by_angle": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "armor_penetration": 6,
+        "demo": 30,
+        "durable_damage": 200.0,
+        "fire_rate_rpm": 500,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 300.0,
-        "durable_damage": null,
-        "armor_penetration": 5,
+        "label": "Burst missile (artillery alt: 20/2 + 600 explosion)",
         "per": "per_rocket",
-        "confidence": "parsed_unverified"
+        "push": 25,
+        "standard_damage": 200.0,
+        "status_effects": [],
+        "stun": 35,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/StA-X3_W.A.S.P._Launcher",
+        "retrieved_at": "2026-12-28"
       },
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 250.0,
-        "durable_damage": 250.0,
+        "ap_by_angle": [
+          3,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 3,
+        "demo": 30,
+        "durable_damage": 600.0,
+        "explosion_inner_radius_m": 2.5,
+        "explosion_max_radius_m": 7.0,
+        "explosion_outer_radius_m": 5.0,
+        "kind": "explosion",
         "per": "per_rocket",
-        "confidence": "parsed_unverified"
+        "push": 50,
+        "standard_damage": 600.0,
+        "status_effects": [],
+        "stun": 25,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/StA-X3_W.A.S.P._Launcher",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/StA-X3_W.A.S.P._Launcher",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "las_99_quasar_cannon",
@@ -1342,25 +1760,53 @@
     "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 650.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          6,
+          6,
+          6,
+          3
+        ],
         "armor_penetration": 6,
+        "demo": 30,
+        "durable_damage": 2000.0,
+        "kind": "projectile",
+        "label": "Laser Pulse",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 40,
+        "standard_damage": 2000.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/LAS-99_Quasar_Cannon",
+        "retrieved_at": "2026-12-28"
       },
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
+        "ap_by_angle": [
+          3,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 3,
+        "demo": 30,
+        "durable_damage": 150.0,
+        "explosion_inner_radius_m": 1.5,
+        "explosion_max_radius_m": 6.0,
+        "explosion_outer_radius_m": 3.0,
+        "kind": "explosion",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 40,
+        "standard_damage": 150.0,
+        "status_effects": [],
+        "stun": 50,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/LAS-99_Quasar_Cannon",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/LAS-99_Quasar_Cannon",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "arc_3_arc_thrower",
@@ -1369,16 +1815,32 @@
     "raw_armor_penetration": "AP 7 (Massive)",
     "components": [
       {
-        "kind": "projectile",
-        "label": null,
-        "standard_damage": 250.0,
-        "durable_damage": null,
+        "ap_by_angle": [
+          7,
+          7,
+          7,
+          0
+        ],
         "armor_penetration": 7,
+        "demo": 20,
+        "durable_damage": 100.0,
+        "element": "Arc",
+        "kind": "projectile",
         "per": "per_arc",
-        "confidence": "parsed_unverified"
+        "push": 10,
+        "standard_damage": 250.0,
+        "status_effects": [
+          "Stun Small"
+        ],
+        "stun": 35,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/ARC-3_Arc_Thrower",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/ARC-3_Arc_Thrower",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "gl_21_grenade_launcher",
@@ -1387,16 +1849,54 @@
     "raw_armor_penetration": "AP 3 (Medium)",
     "components": [
       {
-        "kind": "explosion",
-        "label": null,
-        "standard_damage": 400.0,
-        "durable_damage": 400.0,
+        "ap_by_angle": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "armor_penetration": 0,
+        "demo": 10,
+        "durable_damage": 2.0,
+        "fire_rate_rpm": 160,
+        "kind": "projectile",
+        "label": "Grenade 40mm HE impact",
+        "per": "per_round",
+        "push": 10,
+        "standard_damage": 20.0,
+        "status_effects": [],
+        "stun": 40,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/GL-21_Grenade_Launcher",
+        "retrieved_at": "2026-12-28"
+      },
+      {
+        "ap_by_angle": [
+          3,
+          0,
+          0,
+          0
+        ],
         "armor_penetration": 3,
-        "per": "per_hit",
-        "confidence": "parsed_unverified"
+        "demo": 30,
+        "durable_damage": 400.0,
+        "explosion_inner_radius_m": 3.5,
+        "explosion_max_radius_m": 8.0,
+        "explosion_outer_radius_m": 7.5,
+        "kind": "explosion",
+        "per": "per_round",
+        "push": 30,
+        "standard_damage": 400.0,
+        "status_effects": [],
+        "stun": 25,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/GL-21_Grenade_Launcher",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/GL-21_Grenade_Launcher",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "cqc_20_breaching_hammer",
@@ -1423,25 +1923,53 @@
     "raw_armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3 (Medium)",
     "components": [
       {
+        "ap_by_angle": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "armor_penetration": 5,
+        "demo": 10,
+        "durable_damage": 400.0,
         "kind": "projectile",
-        "label": null,
-        "standard_damage": 250.0,
-        "durable_damage": null,
-        "armor_penetration": 4,
+        "label": "fully charged (base: 400/200 AP4 + 400 explosion)",
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 15,
+        "standard_damage": 800.0,
+        "status_effects": [],
+        "stun": 30,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/PLAS-45_Epoch",
+        "retrieved_at": "2026-12-28"
       },
       {
+        "ap_by_angle": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "armor_penetration": 5,
+        "demo": 10,
+        "durable_damage": 800.0,
+        "explosion_inner_radius_m": 3.0,
+        "explosion_max_radius_m": 5.0,
+        "explosion_outer_radius_m": 4.0,
         "kind": "explosion",
-        "label": null,
-        "standard_damage": 150.0,
-        "durable_damage": 150.0,
-        "armor_penetration": 3,
         "per": "per_round",
-        "confidence": "parsed_unverified"
+        "push": 30,
+        "standard_damage": 800.0,
+        "status_effects": [],
+        "stun": 35,
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.wiki.gg/wiki/PLAS-45_Epoch",
+        "retrieved_at": "2026-12-28"
       }
     ],
-    "parse_status": "parsed"
+    "parse_status": "parsed",
+    "source": "https://helldivers.wiki.gg/wiki/PLAS-45_Epoch",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "mgx_42_bullet_storm",
@@ -1538,8 +2066,26 @@
     "name": "GL-52 De-Escalator",
     "raw_damage": "N/A (EMS/Stun Explosion)",
     "raw_armor_penetration": "Explosion: AP 3 (Medium)",
-    "components": [],
-    "parse_status": "no_damage_or_varies"
+    "components": [
+      {
+        "armor_penetration": null,
+        "durable_damage": 70.0,
+        "element": "Arc",
+        "kind": "projectile",
+        "label": "arc grenade (AP not retrieved)",
+        "per": "per_round",
+        "standard_damage": 100.0,
+        "status_effects": [
+          "Stun"
+        ],
+        "confidence": "wiki_retrieved_2026-12-28",
+        "source": "https://helldivers.fandom.com/wiki/GL-52_De-Escalator",
+        "retrieved_at": "2026-12-28"
+      }
+    ],
+    "parse_status": "parsed",
+    "source": "https://helldivers.fandom.com/wiki/GL-52_De-Escalator",
+    "retrieved_at": "2026-12-28"
   },
   {
     "id": "gl_28_belt_fed_grenade_launcher",
