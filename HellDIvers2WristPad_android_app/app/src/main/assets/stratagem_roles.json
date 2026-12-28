@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "jump_pack",
+    "name": "Jump Pack",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "lift_860_hover_pack",
+    "name": "LIFT-860 Hover Pack",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "lift_182_warp_pack",
+    "name": "LIFT-182 Warp Pack",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "supply_pack",
+    "name": "Supply Pack",
+    "roles": [
+      {
+        "role": "SUPPORT",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "guard_dog_rover",
+    "name": "Guard Dog Rover",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ax/flam_75_guard_dog_hot_dog",
+    "name": "AX/FLAM-75 Guard Dog Hot Dog",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ax/tx_13_guard_dog_dog_breath",
+    "name": "AX/TX-13 Guard Dog Dog Breath",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ax/arc_3_guard_dog_k_9",
+    "name": "AX/ARC-3 Guard Dog K-9",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "guard_dog",
+    "name": "Guard Dog",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ballistic_shield_backpack",
+    "name": "Ballistic Shield Backpack",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "sh_51_directional_shield",
+    "name": "SH-51 Directional Shield",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "shield_generator_pack",
+    "name": "Shield Generator Pack",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_strafing_run",
+    "name": "Eagle Strafing Run",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_airstrike",
+    "name": "Eagle Airstrike",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_cluster_bomb",
+    "name": "Eagle Cluster Bomb",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_napalm_airstrike",
+    "name": "Eagle Napalm Airstrike",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_smoke_strike",
+    "name": "Eagle Smoke Strike",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      },
+      {
+        "role": "MOBILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_110mm_rocket_pods",
+    "name": "Eagle 110mm Rocket Pods",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_500kg_bomb",
+    "name": "Eagle 500kg Bomb",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eagle_rearm",
+    "name": "Eagle Rearm",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "hmg_emplacement",
+    "name": "HMG Emplacement",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "shield_generator_relay",
+    "name": "Shield Generator Relay",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "anti_personnel_minefield",
+    "name": "Anti-Personnel Minefield",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "DEFENSE",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "incendiary_minefield",
+    "name": "Incendiary Minefield",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "DEFENSE",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "md_17_anti_tank_mines",
+    "name": "MD-17 Anti-Tank Mines",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "DEFENSE",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "e/at_12_anti_tank_emplacement",
+    "name": "E/AT-12 Anti-Tank Emplacement",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "md_8_gas_mines",
+    "name": "MD-8 Gas Mines",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "e/gl_21_grenadier_battlement",
+    "name": "E/GL-21 Grenadier Battlement",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "reinforce",
+    "name": "Reinforce",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "sos_beacon",
+    "name": "SOS Beacon",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "resupply",
+    "name": "Resupply",
+    "roles": [
+      {
+        "role": "SUPPORT",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "seaf_artillery",
+    "name": "SEAF Artillery",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "hellbomb",
+    "name": "Hellbomb",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "portable_hellbomb",
+    "name": "Portable Hellbomb",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "prospecting_drill",
+    "name": "Prospecting Drill",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "category_fallback_needs_review"
+  },
+  {
+    "id": "super_earth_flag",
+    "name": "Super Earth Flag",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "category_fallback_needs_review"
+  },
+  {
+    "id": "upload_data",
+    "name": "Upload Data",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "category_fallback_needs_review"
+  },
+  {
+    "id": "sssd_delivery",
+    "name": "SSSD Delivery",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "category_fallback_needs_review"
+  },
+  {
+    "id": "seismic_probe",
+    "name": "Seismic Probe",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "category_fallback_needs_review"
+  },
+  {
+    "id": "orbital_gatling_barrage",
+    "name": "Orbital Gatling Barrage",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_airburst_strike",
+    "name": "Orbital Airburst Strike",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_120mm_he_barrage",
+    "name": "Orbital 120mm HE Barrage",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_380mm_he_barrage",
+    "name": "Orbital 380mm HE Barrage",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_walking_barrage",
+    "name": "Orbital Walking Barrage",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_laser",
+    "name": "Orbital Laser",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_railcannon_strike",
+    "name": "Orbital Railcannon Strike",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_napalm_barrage",
+    "name": "Orbital Napalm Barrage",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_precision_strike",
+    "name": "Orbital Precision Strike",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_gas_strike",
+    "name": "Orbital Gas Strike",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_ems_strike",
+    "name": "Orbital EMS Strike",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "orbital_smoke_strike",
+    "name": "Orbital Smoke Strike",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      },
+      {
+        "role": "MOBILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "machine_gun_sentry",
+    "name": "Machine Gun Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "gatling_sentry",
+    "name": "Gatling Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "mortar_sentry",
+    "name": "Mortar Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "autocannon_sentry",
+    "name": "Autocannon Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "rocket_sentry",
+    "name": "Rocket Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ems_mortar_sentry",
+    "name": "EMS Mortar Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "a/flam_40_flame_sentry",
+    "name": "A/FLAM-40 Flame Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "a/las_98_laser_sentry",
+    "name": "A/LAS-98 Laser Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "a/tx_11_gas_mortar_sentry",
+    "name": "A/TX-11 Gas Mortar Sentry",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "tesla_tower",
+    "name": "Tesla Tower",
+    "roles": [
+      {
+        "role": "DEFENSE",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "machine_gun",
+    "name": "Machine Gun",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "anti_materiel_rifle",
+    "name": "Anti-Materiel Rifle",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "stalwart",
+    "name": "Stalwart",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "expendable_anti_tank",
+    "name": "Expendable Anti-Tank",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "recoilless_rifle",
+    "name": "Recoilless Rifle",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "autocannon",
+    "name": "Autocannon",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "heavy_machine_gun",
+    "name": "Heavy Machine Gun",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "airburst_rocket_launcher",
+    "name": "Airburst Rocket Launcher",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "commando",
+    "name": "Commando",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "railgun",
+    "name": "Railgun",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "tx_41_sterilizer",
+    "name": "TX-41 Sterilizer",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 2
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "s_11_speargun",
+    "name": "S-11 Speargun",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "m_1000_maxigun",
+    "name": "M-1000 Maxigun",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "las_98_laser_cannon",
+    "name": "LAS-98 Laser Cannon",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "sta_x3_w.a.s.p._launcher",
+    "name": "StA-X3 W.A.S.P. Launcher",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "las_99_quasar_cannon",
+    "name": "LAS-99 Quasar Cannon",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "arc_3_arc_thrower",
+    "name": "ARC-3 Arc Thrower",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "gl_21_grenade_launcher",
+    "name": "GL-21 Grenade Launcher",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "cqc_20_breaching_hammer",
+    "name": "CQC-20 Breaching Hammer",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "plas_45_epoch",
+    "name": "PLAS-45 Epoch",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "mgx_42_bullet_storm",
+    "name": "MGX-42 Bullet Storm",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "cqc_9_defoliation_tool",
+    "name": "CQC-9 Defoliation Tool",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eat_700_expendable_napalm",
+    "name": "EAT-700 Expendable Napalm",
+    "roles": [
+      {
+        "role": "AREA_DENIAL",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "eat_411_leveller",
+    "name": "EAT-411 Leveller",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "gl_52_de_escalator",
+    "name": "GL-52 De-Escalator",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "gl_28_belt_fed_grenade_launcher",
+    "name": "GL-28 Belt-Fed Grenade Launcher",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "ms_11_solo_silo",
+    "name": "MS-11 Solo Silo",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "b/flam_80_cremator",
+    "name": "B/FLAM-80 Cremator",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "cqc_1_one_true_flag",
+    "name": "CQC-1 One True Flag",
+    "roles": [
+      {
+        "role": "UTILITY",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "b/md_c4_pack",
+    "name": "B/MD C4 Pack",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 2
+      },
+      {
+        "role": "UTILITY",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "patriot_exosuit",
+    "name": "Patriot Exosuit",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "emancipator_exosuit",
+    "name": "Emancipator Exosuit",
+    "roles": [
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "exo_51_lumberer_exosuit",
+    "name": "EXO-51 Lumberer Exosuit",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 2
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "exo_55_breakthrough_exosuit",
+    "name": "EXO-55 Breakthrough Exosuit",
+    "roles": [
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "m_102_fast_recon_vehicle",
+    "name": "M-102 Fast Recon Vehicle",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "td_220_bastion_(bastion_tank)",
+    "name": "TD-220 Bastion (Bastion Tank)",
+    "roles": [
+      {
+        "role": "ANTI_TANK",
+        "strength": 3
+      },
+      {
+        "role": "ANTI_HEAVY",
+        "strength": 2
+      },
+      {
+        "role": "DEFENSE",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "m_103_supply_frv",
+    "name": "M-103 Supply FRV",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      },
+      {
+        "role": "SUPPORT",
+        "strength": 2
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  },
+  {
+    "id": "m_104_incinerator_frv",
+    "name": "M-104 Incinerator FRV",
+    "roles": [
+      {
+        "role": "MOBILITY",
+        "strength": 3
+      },
+      {
+        "role": "CROWD_CLEAR",
+        "strength": 2
+      },
+      {
+        "role": "AREA_DENIAL",
+        "strength": 1
+      }
+    ],
+    "source": "hand_tuned_first_pass"
+  }
+]

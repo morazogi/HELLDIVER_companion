@@ -1,0 +1,1804 @@
+[
+  {
+    "id": "jump_pack",
+    "name": "Jump Pack",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "lift_860_hover_pack",
+    "name": "LIFT-860 Hover Pack",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "lift_182_warp_pack",
+    "name": "LIFT-182 Warp Pack",
+    "raw_damage": "Warp Arrival Explosion: 250",
+    "raw_armor_penetration": "Explosion: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": 250.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "supply_pack",
+    "name": "Supply Pack",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "guard_dog_rover",
+    "name": "Guard Dog Rover",
+    "raw_damage": "300 damage/sec (Laser)",
+    "raw_armor_penetration": "AP 2 (Light)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 2,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "ax/flam_75_guard_dog_hot_dog",
+    "name": "AX/FLAM-75 Guard Dog Hot Dog",
+    "raw_damage": "Fire DoT",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "components": [],
+    "parse_status": "unparsed"
+  },
+  {
+    "id": "ax/tx_13_guard_dog_dog_breath",
+    "name": "AX/TX-13 Guard Dog Dog Breath",
+    "raw_damage": "Gas DoT + Confusion Debuff",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "components": [],
+    "parse_status": "unparsed"
+  },
+  {
+    "id": "ax/arc_3_guard_dog_k_9",
+    "name": "AX/ARC-3 Guard Dog K-9",
+    "raw_damage": "250 per arc",
+    "raw_armor_penetration": "AP 7 (Massive)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_arc",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "guard_dog",
+    "name": "Guard Dog",
+    "raw_damage": "60-80 per round (Liberator bullets)",
+    "raw_armor_penetration": "AP 2 (Light)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "range 60-80 (max stored)",
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 2,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed_range_max"
+  },
+  {
+    "id": "ballistic_shield_backpack",
+    "name": "Ballistic Shield Backpack",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "sh_51_directional_shield",
+    "name": "SH-51 Directional Shield",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "shield_generator_pack",
+    "name": "Shield Generator Pack",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "eagle_strafing_run",
+    "name": "Eagle Strafing Run",
+    "raw_damage": "150 per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_airstrike",
+    "name": "Eagle Airstrike",
+    "raw_damage": "500 projectile + 800 explosion per bomb",
+    "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 5",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 500.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_bomb",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 800.0,
+        "durable_damage": 800.0,
+        "armor_penetration": 5,
+        "per": "per_bomb",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_cluster_bomb",
+    "name": "Eagle Cluster Bomb",
+    "raw_damage": "350 per cluster bomb",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 350.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_cluster_bomb",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_napalm_airstrike",
+    "name": "Eagle Napalm Airstrike",
+    "raw_damage": "250 explosion + 60 damage/tick (Fire DoT)",
+    "raw_armor_penetration": "Explosion: AP 3 / Fire DoT: AP 4",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": 250.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_smoke_strike",
+    "name": "Eagle Smoke Strike",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "eagle_110mm_rocket_pods",
+    "name": "Eagle 110mm Rocket Pods",
+    "raw_damage": "600 projectile + 200 explosion per rocket",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 600.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_rocket",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 200.0,
+        "durable_damage": 200.0,
+        "armor_penetration": 5,
+        "per": "per_rocket",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_500kg_bomb",
+    "name": "Eagle 500kg Bomb",
+    "raw_damage": "1400 projectile + 1200 explosion",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 1400.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1200.0,
+        "durable_damage": 1200.0,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eagle_rearm",
+    "name": "Eagle Rearm",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "hmg_emplacement",
+    "name": "HMG Emplacement",
+    "raw_damage": "200 per round",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 200.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "shield_generator_relay",
+    "name": "Shield Generator Relay",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "anti_personnel_minefield",
+    "name": "Anti-Personnel Minefield",
+    "raw_damage": "150 per mine",
+    "raw_armor_penetration": "AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_mine",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "incendiary_minefield",
+    "name": "Incendiary Minefield",
+    "raw_damage": "150 per mine + Fire DoT",
+    "raw_armor_penetration": "Explosion: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_mine",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "md_17_anti_tank_mines",
+    "name": "MD-17 Anti-Tank Mines",
+    "raw_damage": "2000 per mine",
+    "raw_armor_penetration": "AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 2000.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_mine",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "e/at_12_anti_tank_emplacement",
+    "name": "E/AT-12 Anti-Tank Emplacement",
+    "raw_damage": "650 projectile + 150 explosion per round",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 650.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "md_8_gas_mines",
+    "name": "MD-8 Gas Mines",
+    "raw_damage": "50 explosion + Gas DoT",
+    "raw_armor_penetration": "Explosion: AP 3 (Medium) / Gas DoT bypasses armor",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 50.0,
+        "durable_damage": 50.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "e/gl_21_grenadier_battlement",
+    "name": "E/GL-21 Grenadier Battlement",
+    "raw_damage": "400 explosion per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": 400.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "reinforce",
+    "name": "Reinforce",
+    "raw_damage": "N/A (Hellpod impact deals 300 explosion)",
+    "raw_armor_penetration": "Hellpod Impact: AP 10 (Massive) / Explosion: AP 5",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": 300.0,
+        "armor_penetration": 10,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "sos_beacon",
+    "name": "SOS Beacon",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "resupply",
+    "name": "Resupply",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "Hellpod Impact: AP 10 (Massive)",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "seaf_artillery",
+    "name": "SEAF Artillery",
+    "raw_damage": "Varies by shell type",
+    "raw_armor_penetration": "Varies (Explosive: AP 6 / Mini-Nuke: AP 7 / EMS: N/A)",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "hellbomb",
+    "name": "Hellbomb",
+    "raw_damage": "4000 explosion",
+    "raw_armor_penetration": "AP 10 (Massive)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 4000.0,
+        "durable_damage": 4000.0,
+        "armor_penetration": 10,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "portable_hellbomb",
+    "name": "Portable Hellbomb",
+    "raw_damage": "4000 explosion",
+    "raw_armor_penetration": "AP 10 (Massive)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 4000.0,
+        "durable_damage": 4000.0,
+        "armor_penetration": 10,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "prospecting_drill",
+    "name": "Prospecting Drill",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "super_earth_flag",
+    "name": "Super Earth Flag",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "upload_data",
+    "name": "Upload Data",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "sssd_delivery",
+    "name": "SSSD Delivery",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "seismic_probe",
+    "name": "Seismic Probe",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "orbital_gatling_barrage",
+    "name": "Orbital Gatling Barrage",
+    "raw_damage": "150-300 per round",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "range 150-300 (max stored)",
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed_range_max"
+  },
+  {
+    "id": "orbital_airburst_strike",
+    "name": "Orbital Airburst Strike",
+    "raw_damage": "350 per shrapnel",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 350.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_shrapnel",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_120mm_he_barrage",
+    "name": "Orbital 120mm HE Barrage",
+    "raw_damage": "3500 projectile + 1200 explosion per shell",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 3500.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1200.0,
+        "durable_damage": 1200.0,
+        "armor_penetration": 6,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_380mm_he_barrage",
+    "name": "Orbital 380mm HE Barrage",
+    "raw_damage": "4000 projectile + 1500 explosion per shell",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 4000.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1500.0,
+        "durable_damage": 1500.0,
+        "armor_penetration": 6,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_walking_barrage",
+    "name": "Orbital Walking Barrage",
+    "raw_damage": "4000 projectile + 1500 explosion per shell",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 4000.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1500.0,
+        "durable_damage": 1500.0,
+        "armor_penetration": 6,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_laser",
+    "name": "Orbital Laser",
+    "raw_damage": "30-50 per tick + Fire DoT",
+    "raw_armor_penetration": "AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "range 30-50 (max stored)",
+        "standard_damage": 50.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_tick",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed_range_max"
+  },
+  {
+    "id": "orbital_railcannon_strike",
+    "name": "Orbital Railcannon Strike",
+    "raw_damage": "10,000",
+    "raw_armor_penetration": "AP 8+ (Ignores all armor)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 10000.0,
+        "durable_damage": null,
+        "armor_penetration": 8,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_napalm_barrage",
+    "name": "Orbital Napalm Barrage",
+    "raw_damage": "250 explosion + Fire DoT",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": 250.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_precision_strike",
+    "name": "Orbital Precision Strike",
+    "raw_damage": "4000 projectile + 1500 explosion",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 4000.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1500.0,
+        "durable_damage": 1500.0,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_gas_strike",
+    "name": "Orbital Gas Strike",
+    "raw_damage": "300 projectile + 50 damage/tick (Gas DoT)",
+    "raw_armor_penetration": "Projectile: AP 3 / Gas DoT bypasses armor (effectively AP 6+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "dot",
+        "label": "damage over time",
+        "standard_damage": 50.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_tick",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "orbital_ems_strike",
+    "name": "Orbital EMS Strike",
+    "raw_damage": "N/A (Stun Only)",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "orbital_smoke_strike",
+    "name": "Orbital Smoke Strike",
+    "raw_damage": "N/A",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "machine_gun_sentry",
+    "name": "Machine Gun Sentry",
+    "raw_damage": "80 per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "gatling_sentry",
+    "name": "Gatling Sentry",
+    "raw_damage": "80 per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "mortar_sentry",
+    "name": "Mortar Sentry",
+    "raw_damage": "400 per shell",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_shell",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "autocannon_sentry",
+    "name": "Autocannon Sentry",
+    "raw_damage": "300 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "rocket_sentry",
+    "name": "Rocket Sentry",
+    "raw_damage": "300 projectile + 200 explosion",
+    "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 200.0,
+        "durable_damage": 200.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "ems_mortar_sentry",
+    "name": "EMS Mortar Sentry",
+    "raw_damage": "N/A (Stun Only)",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "a/flam_40_flame_sentry",
+    "name": "A/FLAM-40 Flame Sentry",
+    "raw_damage": "Fire DoT + Puddle Fire",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "components": [],
+    "parse_status": "unparsed"
+  },
+  {
+    "id": "a/las_98_laser_sentry",
+    "name": "A/LAS-98 Laser Sentry",
+    "raw_damage": "300 damage/sec (Laser)",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "a/tx_11_gas_mortar_sentry",
+    "name": "A/TX-11 Gas Mortar Sentry",
+    "raw_damage": "150 projectile + Gas DoT",
+    "raw_armor_penetration": "Projectile: AP 3 / Gas DoT bypasses armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "tesla_tower",
+    "name": "Tesla Tower",
+    "raw_damage": "600 per arc",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 600.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_arc",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "machine_gun",
+    "name": "Machine Gun",
+    "raw_damage": "80 per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "anti_materiel_rifle",
+    "name": "Anti-Materiel Rifle",
+    "raw_damage": "450 per round",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 450.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "stalwart",
+    "name": "Stalwart",
+    "raw_damage": "55 per round",
+    "raw_armor_penetration": "AP 2 (Light)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 55.0,
+        "durable_damage": null,
+        "armor_penetration": 2,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "expendable_anti_tank",
+    "name": "Expendable Anti-Tank",
+    "raw_damage": "650 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 650.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "recoilless_rifle",
+    "name": "Recoilless Rifle",
+    "raw_damage": "650 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 650.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "raw_damage": "300 damage/sec (Fire DoT)",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores standard armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "autocannon",
+    "name": "Autocannon",
+    "raw_damage": "260 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 260.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "heavy_machine_gun",
+    "name": "Heavy Machine Gun",
+    "raw_damage": "165 per round",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 165.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "airburst_rocket_launcher",
+    "name": "Airburst Rocket Launcher",
+    "raw_damage": "350 per clusterlet",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 350.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_clusterlet",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "commando",
+    "name": "Commando",
+    "raw_damage": "400 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "railgun",
+    "name": "Railgun",
+    "raw_damage": "600-900 per round (Scaling with charge level)",
+    "raw_armor_penetration": "Safe Mode: AP 4 / Unsafe Mode: Scales up to AP 7 (Massive)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "range 600-900 (max stored)",
+        "standard_damage": 900.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed_range_max"
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "raw_damage": "1000 projectile + 200 explosion",
+    "raw_armor_penetration": "Projectile: AP 6 to AP 8 (Angle dependent) / Explosion: AP 5",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 1000.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 200.0,
+        "durable_damage": 200.0,
+        "armor_penetration": 5,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "tx_41_sterilizer",
+    "name": "TX-41 Sterilizer",
+    "raw_damage": "25 damage/sec (Gas DoT) + Confusion Debuff",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 25.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "s_11_speargun",
+    "name": "S-11 Speargun",
+    "raw_damage": "400 projectile + 40 explosion + Gas DoT",
+    "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3 / Gas DoT bypasses armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 40.0,
+        "durable_damage": 40.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "m_1000_maxigun",
+    "name": "M-1000 Maxigun",
+    "raw_damage": "120 per round",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 120.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "las_98_laser_cannon",
+    "name": "LAS-98 Laser Cannon",
+    "raw_damage": "350 damage/sec (Laser)",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 350.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "sta_x3_w.a.s.p._launcher",
+    "name": "StA-X3 W.A.S.P. Launcher",
+    "raw_damage": "300 projectile + 250 explosion per rocket",
+    "raw_armor_penetration": "Projectile: AP 5 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_rocket",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": 250.0,
+        "armor_penetration": 3,
+        "per": "per_rocket",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "las_99_quasar_cannon",
+    "name": "LAS-99 Quasar Cannon",
+    "raw_damage": "650 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 650.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "arc_3_arc_thrower",
+    "name": "ARC-3 Arc Thrower",
+    "raw_damage": "250 per arc (chains to multiple targets)",
+    "raw_armor_penetration": "AP 7 (Massive)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_arc",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "gl_21_grenade_launcher",
+    "name": "GL-21 Grenade Launcher",
+    "raw_damage": "400 explosion per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": 400.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "cqc_20_breaching_hammer",
+    "name": "CQC-20 Breaching Hammer",
+    "raw_damage": "500 Melee Strike + Stun",
+    "raw_armor_penetration": "AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "melee",
+        "label": null,
+        "standard_damage": 500.0,
+        "durable_damage": null,
+        "armor_penetration": 5,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "plas_45_epoch",
+    "name": "PLAS-45 Epoch",
+    "raw_damage": "250 projectile + 150 explosion",
+    "raw_armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 250.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "mgx_42_bullet_storm",
+    "name": "MGX-42 Bullet Storm",
+    "raw_damage": "60 per round (Extreme Fire Rate)",
+    "raw_armor_penetration": "AP 2 (Light)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 60.0,
+        "durable_damage": null,
+        "armor_penetration": 2,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "cqc_9_defoliation_tool",
+    "name": "CQC-9 Defoliation Tool",
+    "raw_damage": "400 Melee Strike (Continuous)",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "melee",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eat_700_expendable_napalm",
+    "name": "EAT-700 Expendable Napalm",
+    "raw_damage": "400 projectile + 150 explosion + Fire DoT",
+    "raw_armor_penetration": "Projectile: AP 6 (Heavy) / DoT ignores armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "eat_411_leveller",
+    "name": "EAT-411 Leveller",
+    "raw_damage": "800 projectile + 200 explosion",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 800.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 200.0,
+        "durable_damage": 200.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "gl_52_de_escalator",
+    "name": "GL-52 De-Escalator",
+    "raw_damage": "N/A (EMS/Stun Explosion)",
+    "raw_armor_penetration": "Explosion: AP 3 (Medium)",
+    "components": [],
+    "parse_status": "no_damage_or_varies"
+  },
+  {
+    "id": "gl_28_belt_fed_grenade_launcher",
+    "name": "GL-28 Belt-Fed Grenade Launcher",
+    "raw_damage": "400 explosion per round",
+    "raw_armor_penetration": "AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": 400.0,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "ms_11_solo_silo",
+    "name": "MS-11 Solo Silo",
+    "raw_damage": "1200 projectile + 800 explosion",
+    "raw_armor_penetration": "Projectile: AP 7 (Massive) / Explosion: AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 1200.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 800.0,
+        "durable_damage": 800.0,
+        "armor_penetration": 5,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "b/flam_80_cremator",
+    "name": "B/FLAM-80 Cremator",
+    "raw_damage": "400 damage/sec (Heavy Fire DoT)",
+    "raw_armor_penetration": "AP 4 (Medium+) / DoT ignores standard armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "cqc_1_one_true_flag",
+    "name": "CQC-1 One True Flag",
+    "raw_damage": "450 Melee Strike + High Stagger",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "melee",
+        "label": null,
+        "standard_damage": 450.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "b/md_c4_pack",
+    "name": "B/MD C4 Pack",
+    "raw_damage": "1200 explosion per charge",
+    "raw_armor_penetration": "AP 6 (Heavy)",
+    "components": [
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 1200.0,
+        "durable_damage": 1200.0,
+        "armor_penetration": 6,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "patriot_exosuit",
+    "name": "Patriot Exosuit",
+    "raw_damage": "Minigun: 80 per round / Rockets: 400 projectile + 150 explosion",
+    "raw_armor_penetration": "Minigun: AP 3 / Rockets: AP 6 (Angle dependent) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "Minigun",
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "emancipator_exosuit",
+    "name": "Emancipator Exosuit",
+    "raw_damage": "Autocannons: 260 projectile + 150 explosion per round",
+    "raw_armor_penetration": "Projectile: AP 4 (Medium+) / Explosion: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 260.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "exo_51_lumberer_exosuit",
+    "name": "EXO-51 Lumberer Exosuit",
+    "raw_damage": "Anti-Tank Cannon: 650 projectile + 150 explosion / Flamethrower: Fire DoT",
+    "raw_armor_penetration": "Cannon Projectile: AP 6 (Heavy) / Explosion: AP 3 / Flame: AP 3",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 650.0,
+        "durable_damage": null,
+        "armor_penetration": 6,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "explosion",
+        "label": null,
+        "standard_damage": 150.0,
+        "durable_damage": 150.0,
+        "armor_penetration": 3,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "exo_55_breakthrough_exosuit",
+    "name": "EXO-55 Breakthrough Exosuit",
+    "raw_damage": "Flak Cannon: 350 per clusterlet / Shield Bash: 400",
+    "raw_armor_penetration": "Flak: AP 3 (Medium) / Melee: AP 5 (Heavy)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "Flak Cannon",
+        "standard_damage": 350.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_clusterlet",
+        "confidence": "parsed_unverified"
+      },
+      {
+        "kind": "melee",
+        "label": "Shield Bash",
+        "standard_damage": 400.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_hit",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "m_102_fast_recon_vehicle",
+    "name": "M-102 Fast Recon Vehicle",
+    "raw_damage": "165 per round (HMG) / Ramming damage",
+    "raw_armor_penetration": "AP 4 (Medium+)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "165 per round (HMG)",
+        "standard_damage": 165.0,
+        "durable_damage": null,
+        "armor_penetration": 4,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "td_220_bastion_(bastion_tank)",
+    "name": "TD-220 Bastion (Bastion Tank)",
+    "raw_damage": "Main Cannon: 1000 projectile + 200 explosion / Coaxial MG: 80 per round",
+    "raw_armor_penetration": "Cannon: AP 7 (Massive) / MG: AP 3 (Medium)",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": "Coaxial MG",
+        "standard_damage": 80.0,
+        "durable_damage": null,
+        "armor_penetration": 7,
+        "per": "per_round",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  },
+  {
+    "id": "m_103_supply_frv",
+    "name": "M-103 Supply FRV",
+    "raw_damage": "Ramming damage (Provides resupply to passengers)",
+    "raw_armor_penetration": "N/A",
+    "components": [],
+    "parse_status": "unparsed"
+  },
+  {
+    "id": "m_104_incinerator_frv",
+    "name": "M-104 Incinerator FRV",
+    "raw_damage": "300 damage/sec (Fire DoT) / Ramming damage",
+    "raw_armor_penetration": "AP 3 (Medium) / DoT ignores standard armor",
+    "components": [
+      {
+        "kind": "projectile",
+        "label": null,
+        "standard_damage": 300.0,
+        "durable_damage": null,
+        "armor_penetration": 3,
+        "per": "per_second",
+        "confidence": "parsed_unverified"
+      }
+    ],
+    "parse_status": "parsed"
+  }
+]
