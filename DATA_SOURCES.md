@@ -108,3 +108,45 @@ Known discrepancies / not verified:
   W.A.S.P. artillery, Railgun unsafe) are recorded in component `label`s,
   not as extra components, so breakpoint sums do not double-count.
 - Coverage before/after: see `tools/coverage_report.md`.
+
+## Galactic war map (live community API)
+
+The MAP module shows live galactic-war state from the **community** API at
+`https://api.helldivers2.dev` (unofficial, not Arrowhead; it wraps the game's
+own war-status endpoints). Only two endpoints are used:
+
+- `GET /api/v1/planets` — planet owner, health/maxHealth, regen, biome,
+  hazards, position, waypoints, defence events, player counts, regions.
+- `GET /api/v1/assignments` — Major Orders (title, briefing, progress,
+  expiration, tasks). Tasks are decoded with community-known semantics:
+  type 11 = liberate, 13 = hold, 7 = complete missions, 9 = complete
+  operations, 2 = extract, 3 = eradicate; within a task, valueType 3 is
+  the target amount and valueType 12 the target planet index. Unknown
+  types are labelled by number, never guessed.
+
+Major Order pace (on pace / behind pace) is measured, not fetched: the app
+records a sample (assignment progress + target-planet liberation) on each
+successful refresh, keeps a week of samples on device, and compares the
+observed rate over the sample window with the rate required to finish by
+the deadline. Until ~20 minutes of samples exist it shows COLLECTING RATE
+DATA plus the required rate; no rate is ever inferred from player counts.
+
+Requests send the headers the API requires for rate-limit identification:
+`X-Super-Client: HELLDIVER_companion` and `X-Super-Contact: github/morazogi`.
+The API allows 5 requests / 10 seconds; the app fetches at most once per
+5 minutes automatically, blocks manual refreshes closer than 30 seconds, and
+caches the last successful response on disk. When a refresh fails, cached
+data is shown with an explicit STALE banner and the error; with no cache the
+error is shown instead of invented data.
+
+Limitations, honestly:
+
+- Community-run and reverse-engineered: the schema can change or the service
+  can disappear. Decoding ignores unknown keys and defaults every field, so
+  drift degrades to "unknown" labels rather than crashes.
+- This is war-level data only. It contains nothing about an individual
+  mission: no mission map, no player position, no objectives. Liberation /
+  defence percentages are derived in-app from health/maxHealth (defence
+  events use the event's own health pool).
+- Numbers can lag the game; treat them as the API's latest snapshot, with
+  the on-screen "Updated" timestamp as the freshness reference.

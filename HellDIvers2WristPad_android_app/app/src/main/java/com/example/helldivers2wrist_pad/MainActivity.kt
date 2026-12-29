@@ -3,7 +3,6 @@ package com.example.helldivers2wrist_pad
 import android.content.Context
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.animateColorAsState
@@ -46,6 +45,8 @@ import com.example.helldivers2wrist_pad.model.Stratagem
 import com.example.helldivers2wrist_pad.network.Message
 import com.example.helldivers2wrist_pad.network.WebSocketManager
 import com.example.helldivers2wrist_pad.ui.FeedbackBannerHost
+import com.example.helldivers2wrist_pad.ui.GalacticMapScreen
+import com.example.helldivers2wrist_pad.ui.SystemsScreen
 import com.example.helldivers2wrist_pad.ui.theme.*
 import com.example.helldivers2wrist_pad.viewmodel.StratagemViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -93,19 +94,29 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
     var currentScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
     var damageStratagemId by remember { mutableStateOf<String?>(null) }
     var damageReturnScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
+    var advisorReturnScreen by remember { mutableStateOf(Screen.LOADOUT_SELECT) }
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     val feedbackEvents by viewModel.feedbackEvents.collectAsState()
 
     Surface(modifier = Modifier.fillMaxSize(), color = NearBlack) {
         Box(modifier = Modifier.fillMaxSize()) {
-        if (connectionState is WebSocketManager.ConnectionState.Disconnected || connectionState is WebSocketManager.ConnectionState.Failed) {
-            ConnectionScreen(webSocketManager)
+        // MAP and SYSTEMS (and the data screens they open) work without a
+        // PC uplink: the galactic map uses the community API and SYSTEMS
+        // reads bundled assets. Only stratagem input needs the connection.
+        val offlineScreens = setOf(Screen.MAP, Screen.SYSTEMS, Screen.DAMAGE, Screen.ADVISOR)
+        if ((connectionState is WebSocketManager.ConnectionState.Disconnected || connectionState is WebSocketManager.ConnectionState.Failed) &&
+            currentScreen !in offlineScreens
+        ) {
+            ConnectionScreen(
+                webSocketManager,
+                onOpenMap = { currentScreen = Screen.MAP },
+                onOpenSystems = { currentScreen = Screen.SYSTEMS },
+            )
             // Reset to loadout select for next connection
             LaunchedEffect(Unit) {
                 currentScreen = Screen.LOADOUT_SELECT
             }
-        } else if (connectionState is WebSocketManager.ConnectionState.Connecting) {
+        } else if (connectionState is WebSocketManager.ConnectionState.Connecting && currentScreen !in offlineScreens) {
             Box(contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = Amber)
@@ -123,13 +134,17 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                                 viewModel.startSession()
                                 currentScreen = Screen.STRATAGEM_MODULE
                             }
-                            else -> Toast.makeText(context, "MODULE OFFLINE - COMING SOON", Toast.LENGTH_SHORT).show()
+                            Module.MAP -> currentScreen = Screen.MAP
+                            Module.SYSTEMS -> currentScreen = Screen.SYSTEMS
                         }
                     }
                 )
                 Screen.LOADOUT_SELECT -> LoadoutSelectionScreen(
                     viewModel = viewModel,
-                    onAdvisor = { currentScreen = Screen.ADVISOR },
+                    onAdvisor = {
+                        advisorReturnScreen = Screen.LOADOUT_SELECT
+                        currentScreen = Screen.ADVISOR
+                    },
                     onDamage = { id ->
                         damageStratagemId = id
                         damageReturnScreen = Screen.LOADOUT_SELECT
@@ -187,7 +202,35 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
                 )
                 Screen.ADVISOR -> LoadoutAdvisorScreen(
                     viewModel = viewModel,
-                    onBack = { currentScreen = Screen.LOADOUT_SELECT }
+                    onBack = { currentScreen = advisorReturnScreen }
+                )
+                Screen.MAP -> GalacticMapScreen(
+                    onBack = {
+                        currentScreen = if (connectionState is WebSocketManager.ConnectionState.Connected) {
+                            Screen.MAIN
+                        } else {
+                            Screen.LOADOUT_SELECT
+                        }
+                    }
+                )
+                Screen.SYSTEMS -> SystemsScreen(
+                    viewModel = viewModel,
+                    onBack = {
+                        currentScreen = if (connectionState is WebSocketManager.ConnectionState.Connected) {
+                            Screen.MAIN
+                        } else {
+                            Screen.LOADOUT_SELECT
+                        }
+                    },
+                    onDamage = { id ->
+                        damageStratagemId = id
+                        damageReturnScreen = Screen.SYSTEMS
+                        currentScreen = Screen.DAMAGE
+                    },
+                    onAdvisor = {
+                        advisorReturnScreen = Screen.SYSTEMS
+                        currentScreen = Screen.ADVISOR
+                    },
                 )
                 Screen.DAMAGE -> DamageDetailScreen(
                     viewModel = viewModel,
@@ -218,11 +261,15 @@ fun HDWristPadContent(webSocketManager: WebSocketManager, viewModel: StratagemVi
     }
 }
 
-enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE, STRATAGEM_INPUT, FREE_INPUT, DEBRIEF, ADVISOR, DAMAGE }
+enum class Screen { MAIN, LOADOUT_SELECT, STRATAGEM_MODULE, STRATAGEM_INPUT, FREE_INPUT, DEBRIEF, ADVISOR, DAMAGE, MAP, SYSTEMS }
 enum class Module { STRATAGEMS, MAP, SYSTEMS }
 
 @Composable
-fun ConnectionScreen(webSocketManager: WebSocketManager) {
+fun ConnectionScreen(
+    webSocketManager: WebSocketManager,
+    onOpenMap: () -> Unit = {},
+    onOpenSystems: () -> Unit = {},
+) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("conn_prefs", Context.MODE_PRIVATE) }
     
@@ -277,6 +324,17 @@ fun ConnectionScreen(webSocketManager: WebSocketManager) {
             // Feature 2: Connect button
             Text("CONNECT", color = NearBlack, fontWeight = FontWeight.Bold)
         }
+        Spacer(Modifier.height(32.dp))
+        Text("NO UPLINK NEEDED", color = Amber.copy(alpha = 0.6f), style = Typography.labelSmall)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onOpenMap, modifier = Modifier.width(116.dp)) {
+                Text("MAP", color = Amber, fontWeight = FontWeight.Bold)
+            }
+            OutlinedButton(onClick = onOpenSystems, modifier = Modifier.width(116.dp)) {
+                Text("SYSTEMS", color = Amber, fontWeight = FontWeight.Bold)
+            }
+        }
     }
 }
 
@@ -285,8 +343,8 @@ fun MainScreen(webSocketManager: WebSocketManager, onModuleSelect: (Module) -> U
     Box(modifier = Modifier.fillMaxSize()) {
         Row(modifier = Modifier.fillMaxSize().padding(2.dp)) {
             Panel("STRATAGEMS", Modifier.weight(1f)) { onModuleSelect(Module.STRATAGEMS) }
-            Panel("MAP", Modifier.weight(1f), isPlaceholder = true) { onModuleSelect(Module.MAP) }
-            Panel("SYSTEMS", Modifier.weight(1f), isPlaceholder = true) { onModuleSelect(Module.SYSTEMS) }
+            Panel("MAP", Modifier.weight(1f)) { onModuleSelect(Module.MAP) }
+            Panel("SYSTEMS", Modifier.weight(1f)) { onModuleSelect(Module.SYSTEMS) }
         }
         
         // Feature 2: Disconnect button
