@@ -129,7 +129,10 @@ counts computed from the loaded data:
 1. **Stratagems & Weapons** — search, category filters, damage summary per
    profile; tap opens the damage screen.
 2. **Enemies** — faction filter, grouped by enemy, expandable body parts
-   with full anatomy stats; missing values show as unknown.
+   with full anatomy stats; missing values show as unknown. Each enemy
+   shows its portrait plus part buttons that display the wiki's
+   highlighted body-part image (front/side/rear views) with the part's
+   stats; parts with no highlight on the wiki say so explicitly.
 3. **Damage & Breakpoints** — how standard/durable blending and AP vs armor
    work, plus stratagem selection into the calculator.
 4. **Loadout Advisor** — explanation and entry into the advisor.
@@ -216,9 +219,10 @@ keystrokes (holds `CTRL` to open the stratagem menu, sends arrow keys).
 - Manual mission map / PC screen-capture HUD recognition (investigated;
   memory reading and injection are ruled out).
 - Interactive 3D enemy models in SYSTEMS: rotatable model with per-part
-  buttons, anchor markers and camera presets, opening the part's full
-  statistics. Part names and stats already exist in the data; model
-  sourcing/licensing is the bottleneck.
+  buttons, anchor markers and camera presets. The 2D version shipped
+  2026-12-31 using the wiki's highlighted part images (see
+  [assets/enemies/README.md](assets/enemies/README.md)); 3D model
+  sourcing/licensing remains the bottleneck for going further.
 - Full Android build/test verification in Android Studio, and a first live
   run of the galactic map on a phone to confirm API schema fit.
 

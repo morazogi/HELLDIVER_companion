@@ -262,7 +262,7 @@ private fun EmptyState(text: String) {
 
 /** Chip row; [options] are label to value, null value means "all". */
 @Composable
-private fun FilterChips(
+internal fun FilterChips(
     options: List<Pair<String, String?>>,
     selected: String?,
     onSelect: (String?) -> Unit,
@@ -485,6 +485,8 @@ private fun EnemiesCategory(enemyParts: List<EnemyPart>) {
                 }
                 if (isExpanded) {
                     Spacer(Modifier.height(8.dp))
+                    EnemyImagePanel(group.faction, group.enemy, group.parts)
+                    Spacer(Modifier.height(8.dp))
                     group.parts.forEach { part ->
                         EnemyPartRow(part)
                         Spacer(Modifier.height(6.dp))
@@ -496,7 +498,7 @@ private fun EnemiesCategory(enemyParts: List<EnemyPart>) {
 }
 
 @Composable
-private fun EnemyPartRow(part: EnemyPart) {
+internal fun EnemyPartRow(part: EnemyPart) {
     fun unknown(value: Any?): String = value?.toString() ?: "unknown"
     Column(
         modifier = Modifier.fillMaxWidth()

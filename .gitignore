@@ -48,3 +48,10 @@ packages/
 *.log
 
 __pycache__/
+
+# Enemy image library: full-quality wiki originals (~630 MB) stay local;
+# regenerate with tools/import_enemy_images.py. The manifest is tracked.
+assets/enemies/**/*.png
+assets/enemies/**/*.jpg
+assets/enemies/**/*.jpeg
+assets/enemies/**/*.webp

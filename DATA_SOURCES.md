@@ -150,3 +150,22 @@ Limitations, honestly:
   events use the event's own health pool).
 - Numbers can lag the game; treat them as the API's latest snapshot, with
   the on-screen "Updated" timestamp as the freshness reference.
+
+## Enemy images (assets/enemies/)
+
+Downloaded 2026-12-31 with `tools/import_enemy_images.py` from each enemy's
+helldivers.wiki.gg page: the enemy icon, every highlighted body-part image
+from the Anatomy table's Location column (front/side/rear views), attack art,
+and remaining enemy-specific gallery images, for the 11 enemies in
+`enemy_parts.json`. Originals at full quality (242 files, ~632 MB) live under
+`assets/enemies/<faction>/<enemy>/` and are git-ignored; the tracked
+`assets/enemies/manifest.json` records each file's part, view, wiki file
+title, source URL, dimensions, size and SHA-256, plus which database parts
+have no highlight image on the wiki (Elevated Overseer Torso/Arms/Legs,
+Factory Strider Stratagem Scrambler, Overseer Shield). Re-running the
+importer is idempotent and re-downloads only what is missing. Wiki content
+is CC BY-NC-SA; the underlying game imagery is Arrowhead's. Phone-sized
+copies (800px WebP, icon + part highlights only, 219 files / 8.3 MB) are
+built by `tools/build_enemy_app_images.py` into the app's
+`assets/enemies/` and shown in SYSTEMS → ENEMIES. Full write-up:
+`assets/enemies/README.md`.
